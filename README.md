@@ -25,6 +25,7 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 | `assets/theme.js` | Applies the saved theme before the page renders |
 | `assets/localization.js` | Loads Russian translations when requested |
 | `assets/site.js` | Gallery controls and stable release links |
+| `assets/releases.js` | GitHub release history and localization |
 | `assets/media/` | Motion film, poster, and application screenshots |
 
 Both pages have an English and a Russian version. Open a page with `?lang=ru` or use the
@@ -40,18 +41,21 @@ attribute bindings with spaces. Missing translations fall back to English.
 
 The download section reads the latest stable release from
 [ForaSource/Fora.Deck](https://github.com/ForaSource/Fora.Deck/releases/latest)
-through the public GitHub REST API. If the API is unavailable or the page is
-opened directly from disk, it uses the version, links, and package sizes in
+through the public GitHub REST API, including when opened directly from disk.
+If the API is unavailable, it uses the version, links, and package sizes in
 `index.html`. When updating the fallback release, update each download URL
 and its `data-package-size` value in bytes from the same GitHub release asset.
 The current fallback is v0.10.0.
 
-The What's new page lists stable releases and prereleases, with notes based on
-the corresponding GitHub releases. Add a version link with a fragment matching
-its article ID, the English notes and GitHub source link in `whats-new.html`,
-and the Russian notes in `ru/translations.js`. For a new stable release, move
-the Current release marker and update `data-release-tag` on the home page's
-What's new link. Until then, downloads for a newer release link to its GitHub notes.
+The What's new page loads recent stable releases and prereleases from the public
+GitHub API and displays the content under the **What's Changed** heading.
+For a Russian translation, add a `release.notes.<tag>` string to
+`ru/translations.js` using the exact GitHub tag, for example
+`release.notes.v0.11.0`. Use one change per line to create a bulleted list.
+English notes come from GitHub and also appear on the Russian page until a
+translation is available. The page also loads releases when opened directly
+from disk. The archive bundled in `whats-new.html` is available when the API
+cannot be reached.
 
 ## Gallery media
 

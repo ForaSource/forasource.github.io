@@ -14,6 +14,7 @@
   <script defer src="./assets/localization.js"></script>
   <script defer src="./assets/links.js"></script>
   <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/releases.js"></script>
 </head>
 <body data-show-light="Light theme" data-show-dark="Dark theme" data-i18n-attrs="data-show-light:theme.light data-show-dark:theme.dark">
   <a class="skip-link" href="#main-title" data-i18n="site.skip">Skip to content</a>
@@ -72,7 +73,21 @@
         </ul>
       </nav>
       <div class="release-entries">
-        <article class="release-changes" id="v0.10.0" aria-labelledby="title-v0.10.0">
+        <template id="release-template">
+          <article class="release-changes" tabindex="-1">
+            <header class="release-heading">
+              <h2 lang="en"></h2>
+              <span class="release-tag release-current" data-i18n="release.current" hidden>Current release</span>
+              <span class="release-tag" data-i18n="release.prerelease" hidden>Pre-release</span>
+            </header>
+            <div class="release-body" hidden></div>
+            <div class="release-actions">
+              <a class="button primary" href="./index.html#download" data-i18n="release.download" hidden>Download Fora.Deck</a>
+              <a class="text-link" data-i18n="release.source">Release notes on GitHub</a>
+            </div>
+          </article>
+        </template>
+        <article class="release-changes" tabindex="-1" id="v0.10.0" aria-labelledby="title-v0.10.0">
           <header class="release-heading">
             <h2 id="title-v0.10.0">Fora.Deck v0.10.0</h2>
             <span class="release-tag release-current" data-i18n="release.current">Current release</span>
@@ -94,7 +109,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.9.0" aria-labelledby="title-v0.9.0">
+        <article class="release-changes" tabindex="-1" id="v0.9.0" aria-labelledby="title-v0.9.0">
           <header class="release-heading">
             <h2 id="title-v0.9.0">Fora.Deck v0.9.0</h2>
           </header>
@@ -110,7 +125,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.8.1-pre-release" aria-labelledby="title-v0.8.1-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.8.1-pre-release" aria-labelledby="title-v0.8.1-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.8.1-pre-release">XLibrary v0.8.1</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -125,7 +140,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.8.0-pre-release" aria-labelledby="title-v0.8.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.8.0-pre-release" aria-labelledby="title-v0.8.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.8.0-pre-release">XLibrary v0.8.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -141,7 +156,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.7.0-pre-release" aria-labelledby="title-v0.7.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.7.0-pre-release" aria-labelledby="title-v0.7.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.7.0-pre-release">XLibrary v0.7.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -156,7 +171,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.6.0-pre-release" aria-labelledby="title-v0.6.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.6.0-pre-release" aria-labelledby="title-v0.6.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.6.0-pre-release">XLibrary v0.6.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -171,7 +186,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.5.2-pre-release" aria-labelledby="title-v0.5.2-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.5.2-pre-release" aria-labelledby="title-v0.5.2-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.5.2-pre-release">XLibrary v0.5.2</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -186,7 +201,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.5.1-pre-release" aria-labelledby="title-v0.5.1-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.5.1-pre-release" aria-labelledby="title-v0.5.1-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.5.1-pre-release">XLibrary v0.5.1</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -200,7 +215,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.5.0-pre-release" aria-labelledby="title-v0.5.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.5.0-pre-release" aria-labelledby="title-v0.5.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.5.0-pre-release">XLibrary v0.5.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -215,7 +230,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.4.0-pre-release" aria-labelledby="title-v0.4.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.4.0-pre-release" aria-labelledby="title-v0.4.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.4.0-pre-release">XLibrary v0.4.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -230,7 +245,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.3.3-pre-release" aria-labelledby="title-v0.3.3-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.3.3-pre-release" aria-labelledby="title-v0.3.3-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.3.3-pre-release">XLibrary v0.3.3</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -244,7 +259,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.3.2-pre-release" aria-labelledby="title-v0.3.2-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.3.2-pre-release" aria-labelledby="title-v0.3.2-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.3.2-pre-release">XLibrary v0.3.2</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -259,7 +274,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.3.1-pre-release" aria-labelledby="title-v0.3.1-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.3.1-pre-release" aria-labelledby="title-v0.3.1-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.3.1-pre-release">XLibrary v0.3.1</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -273,7 +288,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.3.0-pre-release" aria-labelledby="title-v0.3.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.3.0-pre-release" aria-labelledby="title-v0.3.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.3.0-pre-release">XLibrary v0.3.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -288,7 +303,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.2.0-pre-release" aria-labelledby="title-v0.2.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.2.0-pre-release" aria-labelledby="title-v0.2.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.2.0-pre-release">XLibrary v0.2.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>
@@ -303,7 +318,7 @@
           </div>
         </article>
 
-        <article class="release-changes" id="v0.1.0-pre-release" aria-labelledby="title-v0.1.0-pre-release">
+        <article class="release-changes" tabindex="-1" id="v0.1.0-pre-release" aria-labelledby="title-v0.1.0-pre-release">
           <header class="release-heading">
             <h2 id="title-v0.1.0-pre-release">XLibrary v0.1.0</h2>
             <span class="release-tag" data-i18n="release.prerelease">Pre-release</span>

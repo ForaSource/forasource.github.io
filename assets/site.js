@@ -12,7 +12,7 @@ function applyTheme(theme) {
   themeButton.title = themeButton.getAttribute('aria-label');
 }
 
-const releaseApi = 'https://api.github.com/repos/ForaSource/Fora.Deck/releases/latest';
+const releaseApi = 'https://api.github.com/repos/ForaSource/Fora.Deck/releases';
 const releasePage = 'https://github.com/ForaSource/Fora.Deck/releases/';
 const packagePatterns = {
   setup: /windows[-_.]x64.*setup\.exe$/i,
@@ -38,7 +38,7 @@ function formatPackageSizes() {
 async function loadLatestRelease() {
   const version = document.querySelector('#release-version');
   try {
-    const response = await fetch(releaseApi, {
+    const response = await fetch(releaseApi + '/latest', {
       headers: { Accept: 'application/vnd.github+json' },
       signal: AbortSignal.timeout?.(5500)
     });
@@ -61,10 +61,7 @@ async function loadLatestRelease() {
     version.href = release.html_url;
     version.textContent = release.tag_name;
     const notes = document.querySelector('#release-notes');
-    if (release.tag_name !== notes.dataset.releaseTag) {
-      notes.href = release.html_url;
-      updateExternalLink(notes);
-    }
+    notes.hash = encodeURIComponent(release.tag_name);
   } catch {
     // The page includes verified download links for the packaged release.
   }
@@ -171,7 +168,7 @@ function initializeSite() {
   });
 
   initializeFeatureArt();
-  if (document.querySelector('#release-version') && location.protocol !== 'file:') loadLatestRelease();
+  if (document.querySelector('#release-version')) loadLatestRelease();
 }
 
 function initializeGallery(gallery) {
