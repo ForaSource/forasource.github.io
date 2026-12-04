@@ -21,6 +21,20 @@ const packagePatterns = {
   appimage: /linux.*x86[_-]64\.appimage$/i
 };
 
+function formatPackageSizes() {
+  document.querySelectorAll('[data-package-size]').forEach(label => {
+    const bytes = Number(label.dataset.packageSize);
+    label.hidden = !Number.isSafeInteger(bytes) || bytes <= 0;
+    if (label.hidden) return;
+
+    const [divisor, unit] = bytes >= 1_000_000 ? [1_000_000, 'megabyte']
+      : bytes >= 1_000 ? [1_000, 'kilobyte'] : [1, 'byte'];
+    label.textContent = new Intl.NumberFormat(root.lang, {
+      style: 'unit', unit, unitDisplay: 'short', maximumFractionDigits: 1
+    }).format(bytes / divisor);
+  });
+}
+
 async function loadLatestRelease() {
   const version = document.querySelector('#release-version');
   try {
@@ -41,24 +55,114 @@ async function loadLatestRelease() {
         item.browser_download_url.startsWith(releasePage + 'download/'));
       link.href = asset ? asset.browser_download_url : release.html_url;
       link.hidden = !asset;
+      link.querySelector('[data-package-size]').dataset.packageSize = asset?.size ?? '';
     });
+    formatPackageSizes();
     version.href = release.html_url;
     version.textContent = release.tag_name;
+    const notes = document.querySelector('#release-notes');
+    if (release.tag_name !== notes.dataset.releaseTag) {
+      notes.href = release.html_url;
+      updateExternalLink(notes);
+    }
   } catch {
     // The page includes verified download links for the packaged release.
   }
 }
 
+initializeSiteMenu();
+initializePageDots();
 localizationReady.then(initializeSite);
+
+function initializePageDots() {
+  const field = document.createElement('div');
+  field.className = 'page-dots';
+  field.setAttribute('aria-hidden', 'true');
+  const layers = [document.createElement('div'), document.createElement('div')];
+  for (const layer of layers) {
+    layer.className = 'page-dots-layer';
+    field.append(layer);
+  }
+  document.body.prepend(field);
+
+  function updateDensity() {
+    const count = Math.max(12, Math.min(72, Math.round(innerWidth * innerHeight / 20_000)));
+    for (const layer of layers) {
+      while (layer.childElementCount > count) layer.lastElementChild.remove();
+      while (layer.childElementCount < count) {
+        const dot = document.createElement('span');
+        dot.className = 'page-dot';
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.setProperty('--dot-size', `${1 + Math.random() * 1.2}px`);
+        layer.append(dot);
+      }
+    }
+  }
+
+  updateDensity();
+  window.addEventListener('resize', updateDensity, { passive: true });
+
+  const pointerMotion = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+  window.addEventListener('pointermove', ({ pointerType, clientX, clientY }) => {
+    if (pointerType !== 'mouse' || !pointerMotion.matches) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      field.style.setProperty('--dots-x', `${(clientX / innerWidth - .5) * 36}px`);
+      field.style.setProperty('--dots-y', `${(clientY / innerHeight - .5) * 36}px`);
+    });
+  }, { passive: true });
+
+  function resetPointer() {
+    cancelAnimationFrame(frame);
+    field.style.removeProperty('--dots-x');
+    field.style.removeProperty('--dots-y');
+  }
+
+  root.addEventListener('pointerleave', resetPointer);
+  window.addEventListener('blur', resetPointer);
+  pointerMotion.addEventListener('change', resetPointer);
+}
+
+function initializeSiteMenu() {
+  const menu = document.querySelector('#site-menu');
+  if (!menu || !('popover' in HTMLElement.prototype)) return;
+
+  const toggle = document.querySelector('#site-menu-toggle');
+  const compact = matchMedia('(max-width: 42rem)');
+  const header = menu.closest('.site-header');
+  header.classList.add('has-site-popover');
+
+  function updateMenu() {
+    const menuHasFocus = menu.contains(document.activeElement);
+    menu.toggleAttribute('popover', compact.matches);
+    if (!compact.matches && document.activeElement === toggle) menu.querySelector('a').focus();
+    toggle.hidden = !compact.matches;
+    if (compact.matches && menuHasFocus) toggle.focus();
+  }
+
+  compact.addEventListener('change', updateMenu);
+  updateMenu();
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+  });
+}
 
 function initializeSite() {
   applyTheme(root.dataset.theme);
-  const updateGalleryTheme = initializeGallery(document.querySelector('.media-gallery'));
+  formatPackageSizes();
+  document.addEventListener('site-language-change', () => {
+    applyTheme(root.dataset.theme);
+    formatPackageSizes();
+  });
+  const gallery = document.querySelector('.media-gallery');
+  const updateGalleryTheme = gallery && initializeGallery(gallery);
   themeButton.hidden = false;
   themeButton.addEventListener('click', () => {
     const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(theme);
-    updateGalleryTheme();
+    updateGalleryTheme?.();
     try {
       localStorage.setItem('fora-site-theme', theme);
     } catch {
@@ -67,7 +171,7 @@ function initializeSite() {
   });
 
   initializeFeatureArt();
-  if (location.protocol !== 'file:') loadLatestRelease();
+  if (document.querySelector('#release-version') && location.protocol !== 'file:') loadLatestRelease();
 }
 
 function initializeGallery(gallery) {
@@ -296,18 +400,25 @@ function initializeGallery(gallery) {
   });
   document.addEventListener('visibilitychange', scheduleRotation);
 
-  const playLabel = playButton.querySelector('[data-play-label]');
-  const playText = playLabel.textContent;
+  // Keep the text node that localization updates when the language changes.
+  const playLabel = playButton.querySelector('[data-play-label]').firstChild;
+  let playText = playLabel.data;
   const playIcon = playButton.querySelector('path');
   const playPath = playIcon.getAttribute('d');
   function updatePlaybackButton() {
-    playLabel.textContent = film.paused ? playText : playButton.dataset.pauseLabel;
+    playLabel.data = film.paused ? playText : playButton.dataset.pauseLabel;
     playIcon.setAttribute('d', film.paused ? playPath : 'M9 6v12m6-12v12');
     scheduleRotation();
   }
   film.addEventListener('play', updatePlaybackButton);
   film.addEventListener('pause', updatePlaybackButton);
   film.addEventListener('ended', updatePlaybackButton);
+  document.addEventListener('site-language-change', () => {
+    playText = playLabel.data;
+    syncRotationButton();
+    updatePlaybackButton();
+    status.textContent = '';
+  });
   playButton.addEventListener('click', () => {
     if (!film.paused) {
       film.pause();

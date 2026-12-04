@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247 130" preserveAspectRatio="none">
+  <defs>
+    <polygon id="star" points="0,-3.5 .82,-1.05 3.4,-1.05 1.32,.47 2.12,2.9 0,1.39 -2.12,2.9 -1.32,.47 -3.4,-1.05 -.82,-1.05"/>
+    <pattern id="stars" x="5.2" y="3.5" width="15.6" height="14" patternUnits="userSpaceOnUse" fill="#fff">
+      <use href="#star" x="5.2" y="3.5"/>
+      <use href="#star" x="13" y="10.5"/>
+    </pattern>
+  </defs>
+  <path fill="#fff" d="M0 0h247v130H0z"/>
+  <path stroke="#b31942" stroke-width="10" d="M0 5h247M0 25h247M0 45h247M0 65h247M0 85h247M0 105h247M0 125h247"/>
+  <path fill="#0a3161" d="M0 0h98.8v70H0z"/>
+  <path fill="url(#stars)" d="M5.2 3.5h88.4v63H5.2z"/>
+</svg>

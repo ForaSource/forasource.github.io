@@ -1,48 +1,187 @@
 'use strict';
 
-const localizationReady = loadLocale();
+const localizationReady = initializeLocalization();
 
-async function loadLocale() {
-  const url = new URL(location.href);
-  if (url.searchParams.get('lang') !== 'ru') return;
+async function initializeLocalization() {
+  const root = document.documentElement;
+  const alternate = document.querySelector('link[rel="alternate"]');
+  const languageLink = document.querySelector('.language');
+  const languageFlag = languageLink.querySelector('img');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const bindings = [];
+  const labels = [languageFlag];
+  let dictionaryRequest;
+  let request = 0;
+  let animations = [];
 
-  // A classic script also works when the page is opened directly from disk.
-  const translations = document.createElement('script');
-  translations.src = './ru/translations.js';
-  const loaded = await new Promise(resolve => {
-    translations.onload = () => resolve(true);
-    translations.onerror = () => resolve(false);
-    document.head.append(translations);
-  });
-  if (!loaded || typeof russianTranslations === 'undefined') return;
+  function registerLabel(element, text) {
+    // Keep the text node and any icons, backgrounds or focus outlines on the control.
+    let label = element;
+    if (!element.matches('span') || element.children.length) {
+      label = document.createElement('span');
+      text.replaceWith(label);
+      label.append(text);
+    }
+    label.classList.add('locale-text');
+    labels.push(label);
+  }
+
 
   document.querySelectorAll('[data-i18n]').forEach(element => {
-    const message = russianTranslations[element.dataset.i18n];
-    if (typeof message !== 'string') return;
     // Keep icons, decorative spans and links inside translated elements.
     const text = Array.from(element.childNodes)
       .find(node => node.nodeType === Node.TEXT_NODE && node.data.trim());
-    if (text) text.data = text.data.replace(text.data.trim(), () => message);
+    if (!text) return;
+    const original = text.data;
+    const key = element.dataset.i18n;
+    if (document.body.contains(element)) registerLabel(element, text);
+    bindings.push(messages => {
+      const message = messages?.[key];
+      text.data = typeof message === 'string'
+        ? original.replace(original.trim(), () => message)
+        : original;
+    });
   });
 
   document.querySelectorAll('[data-i18n-attrs]').forEach(element => {
     for (const binding of element.dataset.i18nAttrs.split(/\s+/)) {
       const [attribute, key] = binding.split(':');
-      const message = russianTranslations[key];
-      if (typeof message === 'string') element.setAttribute(attribute, message);
+      const original = element.getAttribute(attribute);
+      bindings.push(messages => {
+        const message = messages?.[key];
+        if (typeof message === 'string') element.setAttribute(attribute, message);
+        else if (original === null) element.removeAttribute(attribute);
+        else element.setAttribute(attribute, original);
+      });
     }
   });
 
-  document.documentElement.lang = 'ru';
-  url.searchParams.delete('lang');
-  const alternate = document.querySelector('link[rel="alternate"][hreflang="ru"]');
-  alternate.hreflang = 'en';
-  alternate.href = url.href.split('#')[0];
+  function loadRussian() {
+    dictionaryRequest ??= new Promise(resolve => {
+      // A classic script also works when the page is opened directly from disk.
+      const script = document.createElement('script');
+      script.src = './ru/translations.js';
+      script.onload = () => resolve(typeof russianTranslations === 'undefined' ? null : russianTranslations);
+      script.onerror = () => {
+        script.remove();
+        dictionaryRequest = null;
+        resolve(null);
+      };
+      document.head.append(script);
+    });
+    return dictionaryRequest;
+  }
 
-  const languageLink = document.querySelector('.language');
-  languageLink.href = url.href;
-  languageLink.hreflang = 'en';
-  languageLink.lang = 'en';
-  languageLink.setAttribute('aria-label', 'English');
-  languageLink.textContent = 'EN';
+  function updateLinks() {
+    const target = new URL(location.href);
+    const nextLanguage = root.lang === 'ru' ? 'en' : 'ru';
+    if (nextLanguage === 'en') target.searchParams.delete('lang');
+    else target.searchParams.set('lang', 'ru');
+
+    languageLink.href = target.href;
+    languageLink.hreflang = languageLink.lang = nextLanguage;
+    languageLink.setAttribute('aria-label', nextLanguage === 'ru' ? 'Русский' : 'English');
+    languageFlag.src = nextLanguage === 'ru' ? './assets/flag-us.svg' : './assets/flag-ru.svg';
+    target.hash = '';
+    alternate.href = target.href;
+    alternate.hreflang = nextLanguage;
+
+    document.querySelectorAll('a[data-localized-link]').forEach(link => {
+      const url = new URL(link.href);
+      if (url.origin !== location.origin) return;
+      if (root.lang === 'ru') url.searchParams.set('lang', 'ru');
+      else url.searchParams.delete('lang');
+      link.href = url.href;
+    });
+  }
+
+  function applyLanguage(language, messages) {
+    bindings.forEach(update => update(messages));
+    root.lang = language;
+    updateLinks();
+    document.dispatchEvent(new Event('site-language-change'));
+  }
+
+  function cancelAnimations() {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+  }
+
+  async function animateLanguage(update, currentRequest) {
+    const visibleLabels = labels.filter(label => {
+      const box = label.getBoundingClientRect();
+      return box.width && box.height && box.bottom > 0 && box.top < innerHeight &&
+        box.right > 0 && box.left < innerWidth;
+    });
+
+    animations = visibleLabels.map(label => label.animate(
+      [{ opacity: 1 }, { opacity: 0, translate: '0 -2px' }],
+      { duration: 50, easing: 'ease-in', fill: 'forwards' }
+    ));
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    if (currentRequest !== request) return;
+
+    const blocks = new Set(visibleLabels.map(label => label.closest('p, h2, h4, h5')).filter(Boolean));
+    const heights = Array.from(blocks, block => [block, block.getBoundingClientRect().height]);
+    update();
+    cancelAnimations();
+    if (reducedMotion.matches) return;
+
+    // Keep paragraphs in flow as their line count changes, with one language in the DOM.
+    const sizes = heights.map(([block, from]) => [block, from, block.getBoundingClientRect().height]);
+    const enter = { duration: 130, easing: 'ease-out' };
+    animations = visibleLabels.map(label => label.animate(
+      [{ opacity: 0, translate: '0 2px' }, { opacity: 1, translate: 'none' }], enter
+    ));
+    for (const [block, from, to] of sizes) {
+      if (Math.abs(to - from) < 1) continue;
+      animations.push(block.animate(
+        [{ blockSize: from + 'px', overflow: 'clip' }, { blockSize: to + 'px', overflow: 'clip' }], enter
+      ));
+    }
+  }
+
+  async function changeLanguage(url, { navigate = false, animate = true } = {}) {
+    const currentRequest = ++request;
+    cancelAnimations();
+    const language = url.searchParams.get('lang') === 'ru' ? 'ru' : 'en';
+    if (root.lang === language) {
+      updateLinks();
+      return;
+    }
+
+    const messages = language === 'ru' ? await loadRussian() : null;
+    if (currentRequest !== request || (language === 'ru' && !messages)) return;
+
+    const update = () => {
+      if (currentRequest !== request) return;
+      if (navigate) {
+        try {
+          history.pushState(null, '', url.href);
+        } catch {
+          location.assign(url.href);
+          return;
+        }
+      }
+      applyLanguage(language, messages);
+    };
+
+    if (animate && !reducedMotion.matches && languageLink.animate) {
+      await animateLanguage(update, currentRequest);
+    } else {
+      update();
+    }
+  }
+
+  await changeLanguage(new URL(location.href), { animate: false });
+  reducedMotion.addEventListener('change', cancelAnimations);
+  languageLink.addEventListener('pointerenter', loadRussian, { once: true });
+  languageLink.addEventListener('focus', loadRussian, { once: true });
+  languageLink.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    changeLanguage(new URL(languageLink.href), { navigate: true });
+  });
+  window.addEventListener('popstate', () => changeLanguage(new URL(location.href)));
 }

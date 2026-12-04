@@ -18,7 +18,8 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 
 | File | Content |
 | --- | --- |
-| `index.html` | Shared page markup and English copy |
+| `index.html` | Home page markup and English copy |
+| `whats-new.html` | Fora.Deck release highlights and their GitHub source |
 | `ru/translations.js` | Russian translations |
 | `assets/site.css` | Theme tokens, layout, and gallery styles |
 | `assets/theme.js` | Applies the saved theme before the page renders |
@@ -26,11 +27,11 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 | `assets/site.js` | Gallery controls and stable release links |
 | `assets/media/` | Motion film, poster, and application screenshots |
 
-Both languages use `index.html`. Open the page with `?lang=ru` or use the
+Both pages have an English and a Russian version. Open a page with `?lang=ru` or use the
 language switch to view it in Russian. This also works when opening
 `index.html` directly from disk.
 
-Edit layout and English copy in `index.html`. For new or revised copy, update
+Edit layout and English copy in the corresponding HTML page. For new or revised copy, update
 the matching entry in `ru/translations.js`. Use `data-i18n="section.key"` on
 the element with the direct text node. If a sentence is split across
 elements, mark each text-bearing part. Use
@@ -40,8 +41,17 @@ attribute bindings with spaces. Missing translations fall back to English.
 The download section reads the latest stable release from
 [ForaSource/Fora.Deck](https://github.com/ForaSource/Fora.Deck/releases/latest)
 through the public GitHub REST API. If the API is unavailable or the page is
-opened directly from disk, it uses the version and links in `index.html`.
-Those fallback links currently reference v0.10.0.
+opened directly from disk, it uses the version, links, and package sizes in
+`index.html`. When updating the fallback release, update each download URL
+and its `data-package-size` value in bytes from the same GitHub release asset.
+The current fallback is v0.10.0.
+
+The What's new page lists stable releases and prereleases, with notes based on
+the corresponding GitHub releases. Add a version link with a fragment matching
+its article ID, the English notes and GitHub source link in `whats-new.html`,
+and the Russian notes in `ru/translations.js`. For a new stable release, move
+the Current release marker and update `data-release-tag` on the home page's
+What's new link. Until then, downloads for a newer release link to its GitHub notes.
 
 ## Gallery media
 
