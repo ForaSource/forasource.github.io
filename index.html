@@ -1,13 +1,415 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ForaSource</title>
+  <meta name="description" content="ForaSource develops open-source software for everyday tasks. Explore Fora.Deck, our desktop launcher for Windows and Linux." data-i18n-attrs="content:site.description">
+  <meta name="theme-color" content="#191B20">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="ForaSource | Open-source software" data-i18n-attrs="content:site.title">
+  <meta property="og:description" content="ForaSource develops open-source software for everyday tasks. Explore Fora.Deck, our desktop launcher for Windows and Linux." data-i18n-attrs="content:site.description">
+  <meta property="og:type" content="website">
+  <title data-i18n="site.title">ForaSource | Open-source software</title>
+  <link rel="alternate" hreflang="ru" href="?lang=ru">
+  <link rel="icon" href="./assets/forasource-mark.png" type="image/png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/theme.js"></script>
+  <script defer src="./assets/localization.js"></script>
+  <script defer src="./assets/site.js"></script>
 </head>
-<body>
+<body data-show-light="Light theme" data-show-dark="Dark theme" data-i18n-attrs="data-show-light:theme.light data-show-dark:theme.dark">
+  <a class="skip-link" href="#main-title" data-i18n="site.skip">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container masthead">
+      <a class="brand site-brand" href="#top">
+        <img src="./assets/forasource-mark.png" alt="" width="36" height="36">
+        <span>ForaSource</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation" data-i18n-attrs="aria-label:nav.label">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="#download" data-i18n="nav.downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language" href="?lang=ru" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
+        <button class="icon-button" type="button" id="theme-button" aria-label="Light theme" hidden data-i18n-attrs="aria-label:theme.light">
+          <svg class="icon theme-sun" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon theme-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7a9 9 0 0 1-11.2-11.2A9 9 0 1 0 20.5 14.7Z"/></svg>
+        </button>
+        <a class="icon-button header-github" href="https://github.com/ForaSource" aria-label="ForaSource on GitHub" data-i18n-attrs="aria-label:nav.github"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.3c0-1-.4-1.7-.8-2.1 2.8-.3 5.8-1.4 5.8-6.2 0-1.4-.5-2.5-1.3-3.4.1-.3.6-1.6-.2-3.3 0 0-1-.3-3.5 1.3a12.1 12.1 0 0 0-6 0C6.5 2.7 5.5 3 5.5 3c-.8 1.7-.3 3-.2 3.3A5 5 0 0 0 4 9.7c0 4.8 3 5.9 5.8 6.2-.4.4-.8 1.1-.8 2.1v3.3"/></svg></a>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1>ForaSource</h1>
+    <section class="container organization" aria-labelledby="main-title">
+      <div class="organization-copy">
+        <h1 id="main-title" tabindex="-1">Fora<span>Source</span></h1>
+        <p class="organization-lead" data-i18n="organization.lead">Open-source software for everyday tasks.</p>
+        <p class="organization-summary" data-i18n="organization.summary">We develop practical tools, discuss changes in public, and improve our projects with feedback from the people who use them.</p>
+        <div class="organization-actions">
+          <a class="button primary" href="#projects" data-i18n="organization.explore">Explore projects</a>
+          <a class="button" href="https://github.com/ForaSource"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.3c0-1-.4-1.7-.8-2.1 2.8-.3 5.8-1.4 5.8-6.2 0-1.4-.5-2.5-1.3-3.4.1-.3.6-1.6-.2-3.3 0 0-1-.3-3.5 1.3a12.1 12.1 0 0 0-6 0C6.5 2.7 5.5 3 5.5 3c-.8 1.7-.3 3-.2 3.3A5 5 0 0 0 4 9.7c0 4.8 3 5.9 5.8 6.2-.4.4-.8 1.1-.8 2.1v3.3"/></svg>GitHub</a>
+        </div>
+      </div>
+      <div class="organization-art">
+        <img src="./assets/forasource-mark.png" alt="" width="460" height="460">
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="container projects-heading">
+        <h2 id="projects-title" data-i18n="nav.projects">Projects</h2>
+      </div>
+      <article id="fora-deck" aria-labelledby="project-title">
+        <section class="container hero">
+          <div class="hero-title">
+            <h3 class="project-brand" id="project-title"><img src="./assets/fora_deck_mark.svg" alt="" width="34" height="34"><span>Fora<span class="brand-dot">.</span>Deck</span></h3>
+            <p class="hero-tagline"><span data-i18n="hero.taglineFirst">Your apps,</span><br><span data-i18n="hero.taglineSecond">organized your way</span><span class="hero-dot">.</span></p>
+          </div>
+          <div class="hero-summary">
+            <p data-i18n="hero.summary">Find apps and files, organize them with tags, and reopen everything you need for a project from one workspace.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#download" data-i18n="hero.download"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>Get Fora.Deck</a>
+              <a class="button" href="https://github.com/ForaSource/Fora.Deck"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.3c0-1-.4-1.7-.8-2.1 2.8-.3 5.8-1.4 5.8-6.2 0-1.4-.5-2.5-1.3-3.4.1-.3.6-1.6-.2-3.3 0 0-1-.3-3.5 1.3a12.1 12.1 0 0 0-6 0C6.5 2.7 5.5 3 5.5 3c-.8 1.7-.3 3-.2 3.3A5 5 0 0 0 4 9.7c0 4.8 3 5.9 5.8 6.2-.4.4-.8 1.1-.8 2.1v3.3"/></svg>GitHub</a>
+            </div>
+            <p class="platform-note" data-i18n="hero.platforms">Windows and Linux · Open source (MIT)</p>
+          </div>
+        </section>
+
+        <section class="container media-gallery" id="gallery" aria-labelledby="gallery-title"
+          aria-roledescription="carousel" data-playback-error="The video could not play. Try using the video controls." data-i18n-attrs="aria-roledescription:gallery.role data-playback-error:gallery.playbackError">
+          <div class="gallery-heading">
+            <h4 id="gallery-title" data-i18n="gallery.title">See Fora.Deck in action</h4>
+            <div class="gallery-navigation" data-gallery-controls hidden>
+              <button type="button" class="icon-button gallery-rotation" data-gallery-rotation
+                data-pause-label="Pause automatic slides" data-resume-label="Resume automatic slides" aria-label="Pause automatic slides" title="Pause automatic slides" data-i18n-attrs="data-pause-label:gallery.pauseRotation data-resume-label:gallery.resumeRotation aria-label:gallery.pauseRotation title:gallery.pauseRotation"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12"/></svg></button>
+              <span class="gallery-counter" aria-hidden="true"><span data-gallery-count>01</span> <span class="counter-total">/ 08</span></span>
+              <button type="button" class="icon-button" data-gallery-step="-1" aria-label="Previous slide" data-i18n-attrs="aria-label:gallery.previous"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+              <button type="button" class="icon-button" data-gallery-step="1" aria-label="Next slide" data-i18n-attrs="aria-label:gallery.next"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="gallery-track" tabindex="0" role="group" aria-label="Gallery slides" data-i18n-attrs="aria-label:gallery.track">
+              <article class="gallery-slide slide-motion" role="group" aria-roledescription="slide"
+                aria-label="Motion film" data-active data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.motion">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.motion"><span></span>Product film</p>
+                  <h5 data-i18n="gallery.motionTitle">Fora.Deck in motion<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.motionSummary">A short introduction to the library, quick search and launch scenarios.</p>
+                  <button type="button" class="button primary gallery-play" data-play-film data-pause-label="Pause the film" hidden data-i18n-attrs="data-pause-label:gallery.pause"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 11 7-11 7z"/></svg><span data-play-label data-i18n="gallery.play">Play the film</span></button>
+                </div>
+                <div class="gallery-visual film-visual">
+                  <video id="gallery-film" controls playsinline preload="none" width="1080" height="1920"
+                    poster="./assets/media/motion-poster.webp" aria-label="Fora.Deck motion film" data-i18n-attrs="aria-label:gallery.filmLabel">
+                    <source src="./assets/media/fora-deck-motion.mp4" type="video/mp4">
+                    <a href="./assets/media/fora-deck-motion.mp4" data-i18n="gallery.downloadFilm">Download the video</a>
+                  </video>
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Library cards" data-gallery-theme="dark" data-gallery-topic="library" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.library">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.libraryTitle">See your library at a glance<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.librarySummary">Switch to cards to browse apps, favorites and tags together.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/library-cards.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/library-cards.webp" width="1282" height="832" loading="lazy"
+                    decoding="async" alt="The dark Fora.Deck library displays app cards and the details for API Console." data-i18n-attrs="alt:gallery.libraryAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Library cards" data-gallery-theme="light" data-gallery-topic="library" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.library">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.libraryTitle">See your library at a glance<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.librarySummary">Switch to cards to browse apps, favorites and tags together.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/library-light.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/library-light.webp" width="1282" height="832" loading="lazy"
+                    decoding="async" alt="The light Fora.Deck library displays app cards and the details for API Console." data-i18n-attrs="alt:gallery.libraryAltLight">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Library list" data-gallery-theme="dark" data-gallery-topic="browse" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.list">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.listTitle">Browse apps in a list<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.listSummary">Use the list view to scan app names and running status. Select a tag to narrow the library.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/library-list.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/library-list.webp" width="1282" height="832" loading="lazy"
+                    decoding="async" alt="A dark list of apps with running status, favorites and tags." data-i18n-attrs="alt:gallery.listAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Library search" data-gallery-theme="light" data-gallery-topic="browse" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.filter">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.filterTitle">Find what you need<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.filterSummary">Search by name to narrow the library and see the matching app.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/library-search.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/library-search.webp" width="1282" height="832" loading="lazy"
+                    decoding="async" alt="Searching the light library for Desk returns the Markdown Desk app." data-i18n-attrs="alt:gallery.filterAlt">
+                </div>
+              </article>
+              <article class="gallery-slide slide-search" role="group" aria-roledescription="slide"
+                aria-label="Quick search" data-gallery-theme="light" data-gallery-topic="workspace" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.search">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.searchTitle">A workspace from one query<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.searchSummary">Type @ and the workspace name to find and open it from quick search.</p>
+                  <a class="button gallery-image-link" href="./assets/media/workspace-search.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/workspace-search.webp" width="525" height="172" loading="lazy"
+                    decoding="async" alt="The quick search window shows the Physics workspace with three resources." data-i18n-attrs="alt:gallery.searchAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Launch scenarios" data-gallery-theme="dark" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.scenario">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.scenarioTitle">Launch apps in order<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.scenarioSummary">Set an order and add delays between steps for tasks you repeat.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/launch-scenarios.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/launch-scenarios.webp" width="1282" height="832" loading="lazy"
+                    decoding="async" alt="The Design review scenario shows three apps in order with delays between steps." data-i18n-attrs="alt:gallery.scenarioAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Workspaces" data-gallery-theme="dark" data-gallery-topic="workspace" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.workspace">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.workspaceTitle">Keep related tools together<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.workspaceSummary">Save apps and links in a workspace so you can open them together.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/workspaces.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/workspaces.webp" width="1282" height="832" loading="lazy"
+                    decoding="async" alt="The Development desk workspace lists two demo apps and a documentation link." data-i18n-attrs="alt:gallery.workspaceAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Workspace editor" data-gallery-theme="dark" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.editor">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.editorTitle">Build a workspace<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.editorSummary">Add apps, files, folders or links and arrange them in the order you want.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/workspace-editor.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/workspace-editor.webp" width="702" height="612" loading="lazy"
+                    decoding="async" alt="The workspace editor shows three resources and controls for adding and ordering them." data-i18n-attrs="alt:gallery.editorAlt">
+                </div>
+              </article>
+              <article class="gallery-slide slide-browser" role="group" aria-roledescription="slide"
+                aria-label="Browser tabs" data-gallery-theme="dark" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.tabs">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.tabsTitle">Bring your tabs along<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.tabsSummary">Pick saved browser tabs and add them to a workspace so you can reopen them together.</p>
+                  <a class="button gallery-image-link" href="./assets/media/firefox-import.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/firefox-import.webp" width="493" height="390" loading="lazy"
+                    decoding="async" alt="The Firefox import dialog lists three saved tabs with a checkbox next to each." data-i18n-attrs="alt:gallery.tabsAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Appearance" data-gallery-theme="dark" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.appearance">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.appearanceTitle">Adjust the interface<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.appearanceSummary">Choose a theme, change the text size or set how many results quick search shows.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/appearance-settings.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/appearance-settings.webp" width="962" height="732" loading="lazy"
+                    decoding="async" alt="Appearance settings show theme, text size, quick search results and animation options." data-i18n-attrs="alt:gallery.appearanceAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Add an app" data-gallery-theme="light" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.add">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.addTitle">Add apps to your library<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.addSummary">Choose an executable or a shortcut, or enter its path directly.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/add-application.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/add-application.webp" width="486" height="429" loading="lazy"
+                    decoding="async" alt="The light manual add dialog offers a file picker, a path field and a name field." data-i18n-attrs="alt:gallery.addAlt">
+                </div>
+              </article>
+              <article class="gallery-slide" role="group" aria-roledescription="slide"
+                aria-label="Quick tutorial" data-gallery-theme="light" data-i18n-attrs="aria-roledescription:gallery.slideRole aria-label:gallery.tutorial">
+                <div class="gallery-copy">
+                  <p class="eyebrow" data-i18n="gallery.screenshot"><span></span>Screenshot</p>
+                  <h5 data-i18n="gallery.tutorialTitle">Learn the shortcuts<span>.</span></h5>
+                  <p class="gallery-description" data-i18n="gallery.tutorialSummary">The walkthrough shows how to search with tags and calculate expressions.</p>
+                  <a class="button gallery-image-link" href="./assets/media/fora-deck-screenshots/quick-tutorial.webp" target="_blank" rel="noopener" data-i18n="gallery.openScreenshot"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg>Open screenshot</a>
+                </div>
+                <div class="gallery-visual screenshot-visual">
+                  <img src="./assets/media/fora-deck-screenshots/quick-tutorial.webp" width="642" height="532" loading="lazy"
+                    decoding="async" alt="The first tutorial step explains quick search and shows a tag and a calculation example." data-i18n-attrs="alt:gallery.tutorialAlt">
+                </div>
+              </article>
+          </div>
+          <p class="sr-only" role="status" data-gallery-status></p>
+          <div class="gallery-markers" role="group" aria-label="Choose a slide" data-gallery-controls hidden data-i18n-attrs="aria-label:gallery.choose">
+              <button class="gallery-marker" type="button" data-slide-to="0" aria-current="true">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 11 7-11 7z"/></svg></span><span data-i18n="gallery.motion">Motion film</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="1" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.library">Library cards</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="2" data-gallery-theme="light">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.library">Library cards</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="3" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.list">Library list</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="4" data-gallery-theme="light">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.filter">Library search</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="5" data-gallery-theme="light">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.search">Quick search</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="6" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.scenario">Launch scenarios</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="7" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.workspace">Workspaces</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="8" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.editor">Workspace editor</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="9" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.tabs">Browser tabs</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="10" data-gallery-theme="dark">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.appearance">Appearance</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="11" data-gallery-theme="light">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.add">Add an app</span>
+              </button>
+              <button class="gallery-marker" type="button" data-slide-to="12" data-gallery-theme="light">
+                <span class="marker-symbol"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5m-6-9h.01"/></svg></span><span data-i18n="gallery.tutorial">Quick tutorial</span>
+              </button>
+          </div>
+        </section>
+
+        <section class="container section" id="features">
+          <div class="section-heading">
+            <h4 data-i18n="features.title">Make the desktop yours.</h4>
+            <p data-i18n="features.summary">Fora.Deck keeps your library and settings on your computer. Use it in English or Russian, with a light, dark or system theme.</p>
+          </div>
+          <div class="feature-grid">
+              <article class="feature feature-library">
+                <div class="feature-visual" aria-hidden="true">
+                  <span class="feature-icon"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7l9 9-6 6-10-10z"/><circle cx="8" cy="9" r="1"/></svg></span>
+                  <div class="feature-preview library-preview">
+                    <div class="preview-bar"><span></span><span></span><span></span></div>
+                    <div class="preview-row"><i class="preview-app preview-app-coral"></i><b>Firefox</b><em>#work</em></div>
+                    <div class="preview-row"><i class="preview-app preview-app-violet"></i><b>Steam</b><em>#games</em></div>
+                    <div class="preview-row"><i class="preview-app preview-app-blue"></i><b>Visual Studio Code</b><em>#dev</em></div>
+                  </div>
+                </div>
+                <div class="feature-content">
+                  <h5 data-i18n="features.libraryTitle">A library that fits you</h5>
+                  <p data-i18n="features.librarySummary">Discover installed apps and Steam games, save portable tools, and put the same app under multiple tags.</p>
+                  <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/catalog.md" data-i18n="features.libraryGuide">Library guide</a>
+                </div>
+              </article>
+              <article class="feature feature-search">
+                <div class="feature-visual" aria-hidden="true">
+                  <span class="feature-icon"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg></span>
+                  <div class="feature-preview search-preview">
+                    <div class="preview-query"><span class="preview-magnifier"></span><b>#dev code</b></div>
+                    <div class="preview-row"><i class="preview-app preview-app-blue"></i><b>Visual Studio Code</b><kbd>↵</kbd></div>
+                  </div>
+                </div>
+                <div class="feature-content">
+                  <h5 data-i18n="features.searchTitle">Find it from anywhere</h5>
+                  <p data-i18n="features.searchSummary">Open quick search with a shortcut. Find apps by name or alias, search indexed filenames, and calculate expressions.</p>
+                  <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/usage.md" data-i18n="features.searchGuide">Search guide</a>
+                </div>
+              </article>
+              <article class="feature feature-workspace">
+                <div class="feature-visual" aria-hidden="true">
+                  <span class="feature-icon"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 10h16m-8 0v9"/></svg></span>
+                  <div class="feature-preview workspace-preview">
+                    <div class="preview-workspace-title" data-i18n="features.previewWorkspace">Development</div>
+                    <div class="preview-tiles">
+                      <span data-i18n="features.previewApps"><i class="preview-app preview-app-blue"></i>Apps</span>
+                      <span data-i18n="features.previewFiles"><i class="preview-app preview-app-coral"></i>Files</span>
+                      <span data-i18n="features.previewTabs"><i class="preview-app preview-app-violet"></i>Tabs</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-content">
+                  <h5 data-i18n="features.workspaceTitle">Pick up where you left off</h5>
+                  <p data-i18n="features.workspaceSummary">Save apps, files, folders and browser tabs together, then reopen what you need from one workspace.</p>
+                  <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/workspaces.md" data-i18n="features.workspaceGuide">Workspaces guide</a>
+                </div>
+              </article>
+          </div>
+        </section>
+
+        <section class="container section downloads" id="download">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="downloads.stable"><span></span>Stable release <a id="release-version" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v0.10.0">v0.10.0</a></p>
+              <h4 data-i18n="downloads.title">Get Fora.Deck.</h4>
+            </div>
+            <p data-i18n="downloads.summary">Choose a package for your system. Releases and checksums are available on GitHub.</p>
+          </div>
+          <div class="download-grid">
+            <article class="download-card">
+              <div class="platform-title"><span class="feature-icon"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3 5.6 10.7 4.5v6.8H3zm9.1-1.3L21 3v8.3h-8.9zM3 12.7h7.7v6.8L3 18.4zm9.1 0H21V21l-8.9-1.3z"/></svg></span><div><h5>Windows</h5><p>Windows 10 / 11 · x64</p></div></div>
+              <div class="download-actions">
+                <a class="button primary" data-package="setup" href="https://github.com/ForaSource/Fora.Deck/releases/download/v0.10.0/Fora.Deck-0.10.0-windows-x64-mingw-setup.exe" data-i18n="downloads.installer">Installer (.exe)</a>
+                <a class="button" data-package="portable" href="https://github.com/ForaSource/Fora.Deck/releases/download/v0.10.0/Fora.Deck-0.10.0-windows-x64-mingw-portable.zip" data-i18n="downloads.portable">Portable (.zip)</a>
+              </div>
+            </article>
+            <article class="download-card">
+              <div class="platform-title"><span class="feature-icon"><svg class="icon " aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8c0-2.5 1-4.5 3-4.5s3 2 3 4.5c0 2.3 2.7 4.7 2.7 7.5 0 1.1-.4 2.2-.9 2.9M7.2 18.4c-.6-.7-.9-1.7-.9-2.9C6.3 12.7 9 10.3 9 8Z"/><path d="m10.5 8.7 1.5 1 1.5-1m-5.8 8.1c-1.7.7-3.4 2.1-2.7 3.2.4.8 3.1.8 5.3-.4m6-2.8c1.7.7 3.4 2.1 2.7 3.2-.4.8-3.1.8-5.3-.4m-3.4 0h3.4"/></svg></span><div><h5>Linux</h5><p>Debian 13 / AppImage · x86_64</p></div></div>
+              <div class="download-actions">
+                <a class="button primary" data-package="deb" href="https://github.com/ForaSource/Fora.Deck/releases/download/v0.10.0/foradeck_0.10.0_amd64.deb">Debian (.deb)</a>
+                <a class="button" data-package="appimage" href="https://github.com/ForaSource/Fora.Deck/releases/download/v0.10.0/Fora.Deck-0.10.0-linux-x86_64.AppImage">AppImage</a>
+              </div>
+            </article>
+          </div>
+          <div class="download-meta">
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases" data-i18n="downloads.all">All releases</a>
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/usage.md#linux-setup" data-i18n="downloads.linuxSetup">Linux setup</a>
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/blob/main/BUILDING.md" data-i18n="downloads.build">Build from source</a>
+          </div>
+        </section>
+      </article>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-identity">
+        <a class="brand site-brand" href="#top"><img src="./assets/forasource-mark.png" alt="" width="32" height="32"><span>ForaSource</span></a>
+        <a href="#fora-deck">Fora.Deck</a>
+      </div>
+      <nav aria-label="Project links" data-i18n-attrs="aria-label:footer.label">
+        <a href="https://github.com/ForaSource/Fora.Deck">GitHub</a>
+        <a href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/README.md" data-i18n="footer.docs">Documentation</a>
+        <a href="https://github.com/ForaSource/Fora.Deck/issues" data-i18n="footer.feedback">Feedback</a>
+        <a href="https://github.com/ForaSource/Fora.Deck/blob/main/LICENSE">MIT</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
