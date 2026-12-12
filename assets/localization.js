@@ -3,6 +3,7 @@
 const localizationReady = initializeLocalization();
 
 async function initializeLocalization() {
+  const scriptUrl = document.currentScript.src;
   const root = document.documentElement;
   const alternate = document.querySelector('link[rel="alternate"]');
   const languageLink = document.querySelector('.language');
@@ -60,7 +61,7 @@ async function initializeLocalization() {
     dictionaryRequest ??= new Promise(resolve => {
       // A classic script also works when the page is opened directly from disk.
       const script = document.createElement('script');
-      script.src = './ru/translations.js';
+      script.src = new URL('../ru/translations.js', scriptUrl).href;
       script.onload = () => resolve(typeof russianTranslations === 'undefined' ? null : russianTranslations);
       script.onerror = () => {
         script.remove();
@@ -81,7 +82,8 @@ async function initializeLocalization() {
     languageLink.href = target.href;
     languageLink.hreflang = languageLink.lang = nextLanguage;
     languageLink.setAttribute('aria-label', nextLanguage === 'ru' ? 'Русский' : 'English');
-    languageFlag.src = nextLanguage === 'ru' ? './assets/flag-us.svg' : './assets/flag-ru.svg';
+    const flag = nextLanguage === 'ru' ? 'flag-us.svg' : 'flag-ru.svg';
+    languageFlag.src = new URL(flag, scriptUrl).href;
     target.hash = '';
     alternate.href = target.href;
     alternate.hreflang = nextLanguage;
@@ -89,6 +91,9 @@ async function initializeLocalization() {
     document.querySelectorAll('a[data-localized-link]').forEach(link => {
       const url = new URL(link.href);
       if (url.origin !== location.origin) return;
+      if (url.protocol === 'file:' && link.hasAttribute('data-directory-index') && url.pathname.endsWith('/')) {
+        url.pathname += 'index.html';
+      }
       if (root.lang === 'ru') url.searchParams.set('lang', 'ru');
       else url.searchParams.delete('lang');
       link.href = url.href;

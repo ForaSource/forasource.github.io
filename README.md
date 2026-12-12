@@ -6,8 +6,8 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 
 1. Create or open the public repository `ForaSource/forasource.github.io` for an
    organization site. A project repository also works if you prefer a subpath.
-2. Extract the archive into the repository so that `index.html`, `ru/`,
-   `assets/`, and `.nojekyll` are at the root of `main`.
+2. Extract the archive into the repository so that `index.html`, `whats-new/`,
+   `whats-new.html`, `ru/`, `assets/`, and `.nojekyll` are at the root of `main`.
 3. In **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose
    **main** and **/ (root)**, then save. GitHub will display the site URL once
    the first deployment completes.
@@ -19,7 +19,8 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 | File | Content |
 | --- | --- |
 | `index.html` | Home page markup and English copy |
-| `whats-new.html` | Fora.Deck release highlights and their GitHub source |
+| `whats-new/index.html` | Fora.Deck release highlights and their GitHub source |
+| `whats-new.html` | Redirect for links to the previous release page URL |
 | `ru/translations.js` | Russian translations |
 | `assets/site.css` | Theme tokens, layout, and gallery styles |
 | `assets/theme.js` | Applies the saved theme before the page renders |
@@ -53,9 +54,9 @@ For a Russian translation, add a `release.notes.<tag>` string to
 `ru/translations.js` using the exact GitHub tag, for example
 `release.notes.v0.11.0`. Use one change per line to create a bulleted list.
 English notes come from GitHub and also appear on the Russian page until a
-translation is available. The page also loads releases when opened directly
-from disk. The archive bundled in `whats-new.html` is available when the API
-cannot be reached.
+translation is available. Open `whats-new/index.html` from disk or visit
+`/whats-new/` on the published site. The page loads releases in both cases and
+uses the bundled archive when the API cannot be reached.
 
 ## Gallery media
 
