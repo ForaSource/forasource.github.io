@@ -22,10 +22,13 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 | `whats-new/index.html` | Fora.Deck release highlights and their GitHub source |
 | `whats-new.html` | Redirect for links to the previous release page URL |
 | `ru/translations.js` | Russian translations |
-| `assets/site.css` | Theme tokens, layout, and gallery styles |
+| `assets/home.css` | Home page, library demo, gallery, and theme styles |
+| `assets/site.css` | Release history page styles |
 | `assets/theme.js` | Applies the saved theme before the page renders |
 | `assets/localization.js` | Loads Russian translations when requested |
-| `assets/site.js` | Gallery controls and stable release links |
+| `assets/site.js` | Theme controls and stable release links |
+| `assets/home.js` | Home navigation, library demo, video and screenshot controls |
+| `assets/apps/` | Local application icons for the demo |
 | `assets/releases.js` | GitHub release history and localization |
 | `assets/media/` | Motion film, poster, and application screenshots |
 
@@ -46,7 +49,7 @@ through the public GitHub REST API, including when opened directly from disk.
 If the API is unavailable, it uses the version, links, and package sizes in
 `index.html`. When updating the fallback release, update each download URL
 and its `data-package-size` value in bytes from the same GitHub release asset.
-The current fallback is v0.10.0.
+The current fallback is v0.11.1. Update the SHA-256 link and both version labels alongside the packages.
 
 The What's new page loads recent stable releases and prereleases from the public
 GitHub API and displays the content under the **What's Changed** heading.
@@ -63,26 +66,16 @@ uses the bundled archive when the API cannot be reached.
 Both languages use the same local files in `assets/media/`. To replace the video,
 update `fora-deck-motion.mp4` and `motion-poster.webp` together. For a new aspect
 ratio, also update the video dimensions in `index.html` and the gallery
-styling. The screenshots can be replaced in the same directory. If their
-content changes, update the dimensions and English alternative text in
-`index.html` and the Russian alternative text in `ru/translations.js`.
+styling. The screenshots are in `assets/media/` and its `fora-deck-screenshots/` subdirectory.
 
-To add a slide, add its article and a matching marker in `index.html`.
-The marker's `data-slide-to` is the article's zero-based position in the
-markup. Update the slide labels in the HTML and the Russian dictionary.
-Set the same `data-gallery-theme` on both elements for a theme-specific
-screenshot. Use a shared `data-gallery-topic` on matching articles to keep
-that topic selected when switching themes. The counter shows the number of
-slides in the active theme.
-
-The gallery takes visual inspiration from DesignBookmark's
-[Swipe Deck](https://designbookmark.com/motion/swipe-deck) and
-[Rubber Dock](https://designbookmark.com/motion/rubber-dock). The feature cards
-adapt the layered artwork and pointer motion from
-[Parallax Ticket](https://designbookmark.com/motion/parallax-ticket).
+To add a screenshot, insert an image inside `.gallery-image` in `index.html`.
+Use `hidden` for inactive slides, set `data-topic` to the matching description ID,
+and translate the alt text in `ru/translations.js`. Update both initial counters.
+The dark and light library previews occupy the first and third positions.
+The Watch overview button opens the video in a separate dialog.
 
 The gallery loops and advances after 15 seconds of idle time. Video playback,
-pointer hover on the slide track, and keyboard focus within the track suspend
+pointer hover on the gallery, and keyboard focus within the gallery suspend
 the timer. The rotation button allows visitors to stop automatic navigation.
 Reduced-motion preferences start the gallery in manual mode.
 
@@ -92,5 +85,7 @@ and
 [desktop palette implementation](https://github.com/ForaSource/Fora.Deck/blob/2372df52dc20ed296b82f806308c8d6e2e942829/desktop/appearance.cpp).
 The Fora.Deck marks and Inter fonts come from the same revision.
 See `LICENSE` and `assets/OFL.txt`.
+The home page uses locally hosted Onest fonts and Lucide icons.
+Their licenses are in `assets/licenses/`.
 
 The organization description and mark come from the [ForaSource GitHub profile](https://github.com/ForaSource).

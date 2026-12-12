@@ -7,10 +7,11 @@ async function initializeLocalization() {
   const root = document.documentElement;
   const alternate = document.querySelector('link[rel="alternate"]');
   const languageLink = document.querySelector('.language');
-  const languageFlag = languageLink.querySelector('img');
+  const languageFlag = languageLink?.querySelector('img');
+  const options = document.querySelectorAll('#language-options button');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const bindings = [];
-  const labels = [languageFlag];
+  const labels = languageFlag ? [languageFlag] : [];
   let dictionaryRequest;
   let request = 0;
   let animations = [];
@@ -35,7 +36,7 @@ async function initializeLocalization() {
     if (!text) return;
     const original = text.data;
     const key = element.dataset.i18n;
-    if (document.body.contains(element)) registerLabel(element, text);
+    if (languageLink && document.body.contains(element)) registerLabel(element, text);
     bindings.push(messages => {
       const message = messages?.[key];
       text.data = typeof message === 'string'
@@ -79,11 +80,14 @@ async function initializeLocalization() {
     if (nextLanguage === 'en') target.searchParams.delete('lang');
     else target.searchParams.set('lang', 'ru');
 
-    languageLink.href = target.href;
-    languageLink.hreflang = languageLink.lang = nextLanguage;
-    languageLink.setAttribute('aria-label', nextLanguage === 'ru' ? 'Русский' : 'English');
-    const flag = nextLanguage === 'ru' ? 'flag-us.svg' : 'flag-ru.svg';
-    languageFlag.src = new URL(flag, scriptUrl).href;
+    if (languageLink) {
+      languageLink.href = target.href;
+      languageLink.hreflang = languageLink.lang = nextLanguage;
+      languageLink.setAttribute('aria-label', nextLanguage === 'ru' ? 'Русский' : 'English');
+      const flag = nextLanguage === 'ru' ? 'flag-us.svg' : 'flag-ru.svg';
+      languageFlag.src = new URL(flag, scriptUrl).href;
+    }
+    options.forEach(option => option.setAttribute('aria-pressed', option.lang === root.lang));
     target.hash = '';
     alternate.href = target.href;
     alternate.hreflang = nextLanguage;
@@ -171,7 +175,7 @@ async function initializeLocalization() {
       applyLanguage(language, messages);
     };
 
-    if (animate && !reducedMotion.matches && languageLink.animate) {
+    if (animate && !reducedMotion.matches && languageLink?.animate) {
       await animateLanguage(update, currentRequest);
     } else {
       update();
@@ -180,13 +184,18 @@ async function initializeLocalization() {
 
   await changeLanguage(new URL(location.href), { animate: false });
   reducedMotion.addEventListener('change', cancelAnimations);
-  languageLink.addEventListener('pointerenter', loadRussian, { once: true });
-  languageLink.addEventListener('focus', loadRussian, { once: true });
-  languageLink.addEventListener('click', event => {
+  languageLink?.addEventListener('pointerenter', loadRussian, { once: true });
+  languageLink?.addEventListener('focus', loadRussian, { once: true });
+  languageLink?.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     changeLanguage(new URL(languageLink.href), { navigate: true });
   });
+  options.forEach(option => option.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', option.lang);
+    changeLanguage(url, { navigate: true });
+  }));
   window.addEventListener('popstate', () => changeLanguage(new URL(location.href)));
 }
