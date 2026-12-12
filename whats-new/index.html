@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse release notes for Fora.Deck and the earlier XLibrary pre-releases." data-i18n-attrs="content:release.description">
-  <meta name="theme-color" content="#191B20">
+  <meta name="theme-color" data-light="#fffaf1" data-dark="#0b0c10" content="#0b0c10">
   <meta name="color-scheme" content="dark light">
   <title data-i18n="release.title">What's new in Fora.Deck</title>
   <link rel="alternate" hreflang="ru" href="?lang=ru">
-  <link rel="icon" href="../assets/forasource-mark.png" type="image/png">
+  <link rel="icon" href="../assets/media/forasource.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/dots.css">
+  <link rel="stylesheet" href="../assets/home.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/theme.js"></script>
   <script defer src="../assets/localization.js"></script>
@@ -17,35 +19,70 @@
   <script defer src="../assets/releases.js"></script>
 </head>
 <body data-show-light="Light theme" data-show-dark="Dark theme" data-i18n-attrs="data-show-light:theme.light data-show-dark:theme.dark">
-  <a class="skip-link" href="#main-title" data-i18n="site.skip">Skip to content</a>
+  <a href="#main" class="skip-link" data-i18n="home.skipToContent">Skip to content</a>
   <header class="site-header">
-    <div class="container masthead">
-      <a class="brand site-brand" href="../index.html" data-localized-link>
-        <img src="../assets/forasource-mark.png" alt="" width="36" height="36">
-        <span>ForaSource</span>
+    <div class="wrap header-row flex items-center justify-between">
+      <a class="brand inline-flex items-center" href="../index.html" data-localized-link>
+        <img width="36" height="29" alt="" src="../assets/media/forasource.svg" />
+        ForaSource
       </a>
-      <nav class="site-nav" aria-label="Main navigation" data-i18n-attrs="aria-label:nav.label">
-        <button class="icon-button" id="site-menu-toggle" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-label="Menu" data-i18n-attrs="aria-label:nav.menu" hidden>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="menu-icon-open" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-icon-close" d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-        <ul class="site-menu" id="site-menu">
-          <li><a href="../index.html#projects" data-localized-link data-i18n="nav.projects">Projects</a></li>
-          <li><a href="../index.html#gallery" data-localized-link data-i18n="nav.gallery">Gallery</a></li>
-          <li><a href="../index.html#download" data-localized-link data-i18n="nav.downloads">Downloads</a></li>
-          <li><a href="./" data-directory-index data-localized-link data-i18n="release.whatsNew" aria-current="page">What's new</a></li>
-        </ul>
+      <button
+        type="button"
+        class="icon-button nav-toggle"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-i18n-attrs="aria-label:home.menu"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg width="23" height="23" viewBox="0 0 24 24" fill="none" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+      <nav class="page-nav" id="site-nav" aria-label="Main navigation" data-i18n-attrs="aria-label:home.mainNavigation">
+        <a href="../index.html#projects" data-localized-link data-i18n="home.projects">Projects</a>
+        <a href="../index.html#gallery" data-localized-link data-i18n="home.gallery">Gallery</a>
+        <a href="../index.html#download" data-localized-link data-i18n="home.downloads">Downloads</a>
+        <a href="./" data-directory-index data-localized-link aria-current="page" data-i18n="home.whatsNew">What's new</a>
       </nav>
-      <div class="header-actions">
-        <a class="language" href="?lang=ru" hreflang="ru" lang="ru" aria-label="Русский"><img src="../assets/flag-ru.svg" alt="" width="24" height="16"></a>
-        <button class="icon-button" type="button" id="theme-button" aria-label="Light theme" hidden data-i18n-attrs="aria-label:theme.light">
-          <svg class="icon theme-sun" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          <svg class="icon theme-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.7a9 9 0 0 1-11.2-11.2 9 9 0 1 0 11.2 11.2Z"/></svg>
+      <div class="site-tools flex items-center">
+        <div class="relative">
+          <button
+            class="language-trigger flex items-center"
+            type="button"
+            aria-label="EN: choose language"
+            aria-controls="language-options"
+            aria-expanded="false"
+            data-i18n-attrs="aria-label:home.enChooseLanguage"
+            data-i18n="home.en"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            EN
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="language-options" hidden class="language-options">
+            <button type="button" lang="ru" aria-pressed="false">
+              Русский
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+            <button type="button" lang="en" aria-pressed="true">
+              English
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+          </div>
+        </div>
+        <span class="tools-divider"></span>
+        <button
+          type="button"
+          class="icon-button theme-switch"
+          title="Light mode"
+          aria-label="Light mode"
+          id="theme-button"
+          data-i18n-attrs="title:home.lightMode aria-label:home.lightMode"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
         </button>
       </div>
     </div>
   </header>
-
-  <main class="container release-notes">
+  <main id="main" tabindex="-1" class="wrap release-notes">
     <header class="release-intro">
       <p class="project-brand"><img src="../assets/fora_deck_mark.svg" alt="" width="34" height="34"><span>Fora<span class="brand-dot">.</span>Deck</span></p>
       <h1 id="main-title" tabindex="-1" data-i18n="release.whatsNew">What's new</h1>
@@ -54,6 +91,9 @@
       <nav class="release-index" aria-labelledby="release-index-title">
         <h2 id="release-index-title" data-i18n="release.versions">Versions</h2>
         <ul>
+          <li><a href="#v0.11.1"><span>v0.11.1</span></a></li>
+          <li><a href="#v0.11.0"><span>v0.11.0</span></a></li>
+          <li><a href="#v0.10.1"><span>v0.10.1</span></a></li>
           <li><a href="#v0.10.0"><span>v0.10.0</span></a></li>
           <li><a href="#v0.9.0"><span>v0.9.0</span></a></li>
           <li><a href="#v0.8.1-pre-release"><span>v0.8.1</span> <small data-i18n="release.prerelease">Pre-release</small></a></li>
@@ -87,10 +127,60 @@
             </div>
           </article>
         </template>
+        <article class="release-changes" tabindex="-1" id="v0.11.1" aria-labelledby="title-v0.11.1">
+          <header class="release-heading">
+            <h2 id="title-v0.11.1">Fora.Deck v0.11.1</h2>
+            <span class="release-tag release-current" data-i18n="release.current">Current release</span>
+          </header>
+          <ul>
+            <li data-i18n="release.archive.0.11.1.1">Click the star next to the sort menu to show favorites first. Click it again to restore your previous order.</li>
+            <li data-i18n="release.archive.0.11.1.2">Open the Library actions menu (…) to switch between List and Cards or find installed applications.</li>
+            <li data-i18n="release.archive.0.11.1.3">Right-click a sidebar tag to choose its icon and color. Both stay in place when you rename the tag.</li>
+            <li data-i18n="release.archive.0.11.1.4">Application details now show the launch count, last launch time, global hotkey and search aliases.</li>
+            <li data-i18n="release.archive.0.11.1.5">Quick actions lists shortcuts for opening the folder, copying the launch target and requesting a new instance.</li>
+          </ul>
+          <div class="release-actions">
+            <a class="button primary" href="../index.html#download" data-localized-link data-i18n="release.download">Download Fora.Deck</a>
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v0.11.1" data-i18n="release.source">Release notes on GitHub</a>
+          </div>
+        </article>
+
+        <article class="release-changes" tabindex="-1" id="v0.11.0" aria-labelledby="title-v0.11.0">
+          <header class="release-heading">
+            <h2 id="title-v0.11.0">Fora.Deck v0.11.0</h2>
+          </header>
+          <ul>
+            <li data-i18n="release.archive.0.11.0.1">Older native UI plugins need an API v1 build. Check with the plugin author before updating.</li>
+            <li data-i18n="release.archive.0.11.0.2">Manage JavaScript and C++ plugins in the sidebar. Use Add manifest to connect a package from another folder.</li>
+            <li data-i18n="release.archive.0.11.0.3">Plugins can add panels and change layouts. Choose a plugin theme in Settings → Appearance to apply its colors, fonts, icons and branding.</li>
+            <li data-i18n="release.archive.0.11.0.4">JavaScript plugins run in isolation. You control access to catalog data and approve changes. C++ plugins require approval and run with the app’s permissions.</li>
+            <li data-i18n="release.archive.0.11.0.5">On Linux, JavaScript plugins require Bubblewrap and user namespaces.</li>
+            <li data-i18n="release.archive.0.11.0.6">Fixed Opera GX detection on Linux and saved tab imports from Opera and Opera GX. Live tab previews spend less time waiting for missing icons.</li>
+            <li data-i18n="release.archive.0.11.0.7">Run reports name the workspace and distinguish accepted launch requests from verified results.</li>
+            <li data-i18n="release.archive.0.11.0.8">The scan results show app icons, wrap long paths and explain when unchecked apps will be excluded from future scans.</li>
+            <li data-i18n="release.archive.0.11.0.9">Restored missing shortcut badges in Quick Search.</li>
+          </ul>
+          <div class="release-actions">
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v0.11.0" data-i18n="release.source">Release notes on GitHub</a>
+          </div>
+        </article>
+
+        <article class="release-changes" tabindex="-1" id="v0.10.1" aria-labelledby="title-v0.10.1">
+          <header class="release-heading">
+            <h2 id="title-v0.10.1">Fora.Deck v0.10.1</h2>
+          </header>
+          <ul>
+            <li data-i18n="release.archive.0.10.1.1">Workspaces can open browser sets in Opera and Opera GX and import saved tabs without an extension.</li>
+            <li data-i18n="release.archive.0.10.1.2">To capture open tabs in either browser, start it with --remote-debugging-port=0 and select its DevToolsActivePort file in the live tabs dialog.</li>
+          </ul>
+          <div class="release-actions">
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v0.10.1" data-i18n="release.source">Release notes on GitHub</a>
+          </div>
+        </article>
+
         <article class="release-changes" tabindex="-1" id="v0.10.0" aria-labelledby="title-v0.10.0">
           <header class="release-heading">
             <h2 id="title-v0.10.0">Fora.Deck v0.10.0</h2>
-            <span class="release-tag release-current" data-i18n="release.current">Current release</span>
           </header>
           <ul>
             <li data-i18n="release.quickSearch">Quick Search can now open workspaces. Enter @ to see the workspace list, or add a name after @ to search for and run a specific workspace.</li>
@@ -104,7 +194,6 @@
             <li data-i18n="release.rename">Packages and executables now use the Fora.Deck name. New profile backups have the .foradeckprofile extension, and existing backups still open.</li>
           </ul>
           <div class="release-actions">
-            <a class="button primary" href="../index.html#download" data-localized-link data-i18n="release.download">Download Fora.Deck</a>
             <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v0.10.0" data-i18n="release.source">Release notes on GitHub</a>
           </div>
         </article>
