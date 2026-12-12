@@ -1,60 +1,9 @@
 'use strict';
 
 localizationReady.then(() => {
-  initializeHeader();
   initializeDemo();
   initializeMedia();
 });
-
-function initializeHeader() {
-  const header = document.querySelector('.site-header');
-  const nav = header.querySelector('.page-nav');
-  const toggle = header.querySelector('.nav-toggle');
-  const language = header.querySelector('.language-trigger');
-  const options = header.querySelector('.language-options');
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  let active;
-
-  function showMenu(button) {
-    active = button;
-    toggle.setAttribute('aria-expanded', button === toggle);
-    language.setAttribute('aria-expanded', button === language);
-    nav.classList.toggle('is-open', button === toggle);
-    options.hidden = button !== language;
-  }
-
-  for (const button of [toggle, language]) {
-    button.addEventListener('click', () => showMenu(active === button ? null : button));
-  }
-  for (const event of ['pointerdown', 'focusin']) {
-    document.addEventListener(event, e => {
-      if (active && !header.contains(e.target)) showMenu(null);
-    });
-  }
-  header.addEventListener('click', e => {
-    if (options.contains(e.target)) language.focus();
-    if (e.target.closest('a, .theme-switch, .language-options')) showMenu(null);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && active) {
-      active.focus();
-      showMenu(null);
-    }
-  });
-
-  function highlightSection() {
-    const limit = header.offsetHeight + 60;
-    const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
-    const current = links.findLast(link => bottom || document.querySelector(link.hash).getBoundingClientRect().top <= limit);
-    for (const link of links) {
-      if (link === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  highlightSection();
-  window.addEventListener('scroll', highlightSection, { passive: true });
-  window.addEventListener('resize', highlightSection);
-}
 
 function initializeDemo() {
   const demo = document.querySelector('.demo');
@@ -164,8 +113,11 @@ function initializeMedia() {
   const viewer = frame.closest('dialog');
   const zoomButton = viewer.querySelector('.slide-controls button');
   const gallery = document.querySelector('#gallery');
-  const preview = gallery.querySelector('.gallery-image');
-  const slides = [...preview.querySelectorAll('img')];
+  const preview = gallery.querySelector('.gallery-preview');
+  const expandView = gallery.querySelector('.expand-view');
+  const slides = [...preview.querySelectorAll('[data-view]')];
+  const block = preview.querySelector('.deck-stage');
+  const enlarged = deckPreview.attach(frame, frame.querySelector('.deck-stage'));
   const topics = gallery.querySelectorAll('.topic button');
   const rotation = gallery.querySelector('.rotation');
   let automatic = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -187,6 +139,7 @@ function initializeMedia() {
 
   function zoom(enabled) {
     frame.dataset.zoom = enabled;
+    enlarged.fit();
     const label = enabled ? labels.fit : labels.zoom;
     zoomButton.setAttribute('aria-label', label);
     frame.querySelector('button').setAttribute('aria-label', viewer.getAttribute('aria-label') + ': ' + label);
@@ -204,13 +157,11 @@ function initializeMedia() {
   function show(next) {
     index = (next + slides.length) % slides.length;
     const slide = slides[index];
-    const title = slide.alt.replace(/^Fora\.Deck: /, '');
-    for (const item of slides) item.hidden = item !== slide;
-    preview.setAttribute('aria-label', labels.open + ': ' + title);
+    const title = slide.dataset.label.replace(/^Fora\.Deck: /, '');
+    deckPreview.showBlock(block, slide.dataset.view);
+    if (viewer.open) enlarged.show(slide);
+    expandView.setAttribute('aria-label', labels.open + ': ' + title);
     viewer.setAttribute('aria-label', title);
-    const image = frame.querySelector('img');
-    image.src = slide.src;
-    image.alt = slide.alt;
     for (const container of [gallery, viewer]) {
       container.querySelector('.slide-name').textContent = title;
       container.querySelector('.slide-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + slides.length;
@@ -220,22 +171,15 @@ function initializeMedia() {
     schedule();
   }
 
-  function theme() {
-    const light = root.dataset.theme === 'light';
-    const scene = light ? 'sunrise' : 'sunset';
-    document.querySelector('.hero-scene source').srcset = './assets/media/' + scene + '-mobile.webp';
-    document.querySelector('.hero-scene img').src = './assets/media/' + scene + '.webp';
-    if (slides[0].src.endsWith('library-light.webp') !== light) {
-      [slides[0], slides[2]] = [slides[2], slides[0]];
-    }
-    show(index);
-  }
-
   for (const button of topics) {
     button.addEventListener('click', () => {
       const id = button.getAttribute('aria-controls');
-      if (slides[index].dataset.topic === id) expand(button.getAttribute('aria-expanded') === 'true' ? null : id);
-      else show(slides.findIndex(slide => slide.dataset.topic === id));
+      const target = slides.findIndex(slide => slide.dataset.topic === id);
+      if (target < 0 || slides[index].dataset.topic === id) {
+        expand(button.getAttribute('aria-expanded') === 'true' ? null : id);
+      } else {
+        show(target);
+      }
     });
   }
 
@@ -244,6 +188,7 @@ function initializeMedia() {
     controls.querySelector('[data-prev]').addEventListener('click', () => show(index - 1));
     controls.querySelector('[data-next]').addEventListener('click', () => show(index + 1));
     container.addEventListener('keydown', e => {
+      if (e.target.closest('input, select, textarea')) return;
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       show(index + (e.key === 'ArrowLeft' ? -1 : 1));
@@ -252,7 +197,7 @@ function initializeMedia() {
     let start;
     const surface = container === viewer ? frame : preview;
     surface.addEventListener('touchstart', e => {
-      start = e.touches.length === 1 && frame.dataset.zoom !== 'true' ? e.touches[0] : null;
+      start = !e.target.closest('input') && e.touches.length === 1 && frame.dataset.zoom !== 'true' ? e.touches[0] : null;
     }, { passive: true });
     surface.addEventListener('touchend', e => {
       if (!start) return;
@@ -282,8 +227,10 @@ function initializeMedia() {
     schedule();
     film.play().catch(() => { /* Native controls remain available. */ });
   });
-  preview.addEventListener('click', () => {
+  expandView.addEventListener('click', () => {
     viewer.showModal();
+    enlarged.show(slides[index]);
+    enlarged.fit();
     schedule();
   });
   for (const button of [zoomButton, frame.querySelector('button')]) {
@@ -299,11 +246,10 @@ function initializeMedia() {
   film.addEventListener('play', schedule);
   film.addEventListener('pause', schedule);
   document.addEventListener('visibilitychange', schedule);
-  document.addEventListener('site-theme-change', theme);
   document.addEventListener('site-language-change', () => {
     setRotation();
     show(index);
   });
-  theme();
+  show(0);
   setRotation();
 }

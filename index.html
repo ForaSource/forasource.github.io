@@ -20,12 +20,16 @@
     <title data-i18n="site.title">ForaSource | Open-source software</title>
     <link rel="alternate" hreflang="ru" href="?lang=ru" />
     <link rel="icon" href="./assets/media/forasource.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/dots.css" />
     <link rel="stylesheet" href="./assets/home.css" />
     <script src="./assets/theme.js"></script>
     <script defer src="./assets/localization.js"></script>
     <script defer src="./assets/links.js"></script>
     <script defer src="./assets/site.js"></script>
     <meta property="og:image" content="https://forasource.github.io/assets/media/forasource-preview.jpg" />
+    <link rel="stylesheet" href="./assets/deck.css" />
+    <script defer src="./assets/deck-icons.js"></script>
+    <script defer src="./assets/deck.js"></script>
     <script defer src="./assets/home.js"></script>
   </head>
   <body
@@ -36,7 +40,7 @@
     data-remove="Remove from favorites"
     data-added="Added to favorites"
     data-removed="Removed from favorites"
-    data-open="Open screenshot"
+    data-open="Expand view"
     data-fit="Fit to window"
     data-zoom="Zoom in"
     data-pause="Pause slideshow"
@@ -117,30 +121,16 @@
         </div>
       </header>
       <main id="main" tabindex="-1">
-        <section class="hero relative isolate overflow-hidden" aria-labelledby="page-title">
-          <div class="hero-scene" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 760px)" srcset="./assets/media/sunset-mobile.webp" />
-              <img width="3283" height="1216" fetchpriority="high" alt="" src="./assets/media/sunset.webp" />
-            </picture>
-            <div class="constellation">
-              <i></i>
-              <i></i>
-              <i></i>
-              <i></i>
-              <i></i>
-            </div>
-          </div>
-          <div class="wrap hero-copy">
+        <section class="wrap hero" aria-labelledby="page-title">
+          <div class="hero-copy">
             <h1 id="page-title">
               Fora<span>Source</span>
             </h1>
-            <p>
-              <span data-i18n="home.weBuildOpensourceSoftware">We build open-source software</span><br /> <span data-i18n="home.forEverydayTasks">for everyday tasks.</span>
-            </p>
+            <p class="hero-lead" data-i18n="organization.lead">Open-source software for everyday tasks.</p>
+            <p class="hero-summary" data-i18n="organization.summary">We develop practical tools, discuss changes in public, and improve our projects with feedback from the people who use them.</p>
             <div class="hero-actions flex items-center">
               <a href="#projects" class="button primary explore-button" data-i18n="home.ourProjects">
-                Our projects
+                Projects
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
               </a>
               <a
@@ -154,6 +144,7 @@
               </a>
             </div>
           </div>
+          <img class="hero-mark" src="./assets/forasource-mark.png" alt="" width="460" height="460" />
         </section>
         <section id="projects" class="page-section projects" aria-labelledby="projects-label">
           <div class="wrap project-layout grid items-start" id="fora-deck">
@@ -376,152 +367,65 @@
               <div
                 class="gallery-carousel min-w-0"
                 role="group"
-                aria-label="App screenshots"
-                data-i18n-attrs="aria-label:home.appScreenshots"
+                aria-label="App views"
+                data-i18n-attrs="aria-label:home.appViews"
               >
-                <button
-                  type="button"
-                  class="gallery-image"
-                  aria-label="Open screenshot: Library in dark mode"
-                  data-i18n-attrs="aria-label:home.openScreenshotLibraryInDark"
-                >
-                  <img
-                    src="./assets/media/fora-deck-screenshots/library-cards.webp"
-                    alt="Fora.Deck: Library in dark mode"
-                    data-topic="topic-0"
-                    loading="lazy"
-                    draggable="false"
-                    data-i18n-attrs="alt:home.foradeckLibraryInDarkMode"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/library-list.webp"
-                    alt="Fora.Deck: List view"
-                    data-topic="topic-0"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckListView"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/library-light.webp"
-                    alt="Fora.Deck: Library in light mode"
-                    data-topic="topic-0"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckLibraryInLightMode"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/add-application.webp"
-                    alt="Fora.Deck: Adding an app"
-                    data-topic="topic-0"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckAddingAnApp"
-                  />
-                  <img
-                    src="./assets/media/workspace-search.webp"
-                    alt="Fora.Deck: Finding a workspace by name"
-                    data-topic="topic-1"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckFindingAWorkspaceBy"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/library-search.webp"
-                    alt="Fora.Deck: Filtering by name"
-                    data-topic="topic-1"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckFilteringByName"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/quick-tutorial.webp"
-                    alt="Fora.Deck: Tags and calculations"
-                    data-topic="topic-1"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckTagsAndCalculations"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/workspaces.webp"
-                    alt="Fora.Deck: Workspaces"
-                    data-topic="topic-2"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckWorkspaces"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/workspace-editor.webp"
-                    alt="Fora.Deck: Workspace editor"
-                    data-topic="topic-2"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckWorkspaceEditor"
-                  />
-                  <img
-                    src="./assets/media/firefox-import.webp"
-                    alt="Fora.Deck: Importing Firefox tabs"
-                    data-topic="topic-2"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckImportingFirefoxTabs"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/launch-scenarios.webp"
-                    alt="Fora.Deck: App launch order"
-                    data-topic="topic-3"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckAppLaunchOrder"
-                  />
-                  <img
-                    src="./assets/media/fora-deck-screenshots/appearance-settings.webp"
-                    alt="Fora.Deck: Interface preferences"
-                    data-topic="topic-4"
-                    loading="lazy"
-                    draggable="false"
-                    hidden
-                    data-i18n-attrs="alt:home.foradeckInterfacePreferences"
-                  />
-                  <span class="expand-cue">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="lucide lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg>
-                  </span>
-                </button>
+                <div class="gallery-preview">
+                  <span hidden data-view="library-cards" data-topic="topic-0"
+                    data-label="Fora.Deck: Library cards" data-i18n-attrs="data-label:home.foradeckLibraryCards"></span>
+                  <span hidden data-view="library-list" data-topic="topic-0"
+                    data-label="Fora.Deck: List view" data-i18n-attrs="data-label:home.foradeckListView"></span>
+                  <span hidden data-view="app-details" data-topic="topic-0"
+                    data-label="Fora.Deck: App details" data-i18n-attrs="data-label:home.foradeckAppDetails"></span>
+                  <span hidden data-view="add-application" data-topic="topic-0"
+                    data-label="Fora.Deck: Adding an app" data-i18n-attrs="data-label:home.foradeckAddingAnApp"></span>
+                  <span hidden data-view="workspace-search" data-topic="topic-1"
+                    data-label="Fora.Deck: Finding a workspace by name" data-i18n-attrs="data-label:home.foradeckFindingAWorkspaceBy"></span>
+                  <span hidden data-view="library-search" data-topic="topic-1"
+                    data-label="Fora.Deck: Filtering by name" data-i18n-attrs="data-label:home.foradeckFilteringByName"></span>
+                  <span hidden data-view="quick-tutorial" data-topic="topic-1"
+                    data-label="Fora.Deck: Tags and calculations" data-i18n-attrs="data-label:home.foradeckTagsAndCalculations"></span>
+                  <span hidden data-view="workspaces" data-topic="topic-2"
+                    data-label="Fora.Deck: Workspaces" data-i18n-attrs="data-label:home.foradeckWorkspaces"></span>
+                  <span hidden data-view="workspace-editor" data-topic="topic-2"
+                    data-label="Fora.Deck: Workspace editor" data-i18n-attrs="data-label:home.foradeckWorkspaceEditor"></span>
+                  <span hidden data-view="firefox-import" data-topic="topic-2"
+                    data-label="Fora.Deck: Importing Firefox tabs" data-i18n-attrs="data-label:home.foradeckImportingFirefoxTabs"></span>
+                  <span hidden data-view="launch-scenarios" data-topic="topic-3"
+                    data-label="Fora.Deck: App launch order" data-i18n-attrs="data-label:home.foradeckAppLaunchOrder"></span>
+                  <span hidden data-view="appearance-settings" data-topic="topic-4"
+                    data-label="Fora.Deck: Interface preferences" data-i18n-attrs="data-label:home.foradeckInterfacePreferences"></span>
+                  <div class="deck-stage"></div>
+                </div>
                 <div class="slide-controls flex items-center">
                   <span aria-hidden="true" class="slide-count">01 / 12</span>
                   <span
                     class="slide-name min-w-0 flex-1"
                     aria-live="polite"
                     aria-atomic="true"
-                    data-i18n="home.libraryInDarkMode"
+                    data-i18n="home.libraryCards"
                   >
-                    Library in dark mode
+                    Library cards
                   </span>
+                  <button class="icon-button expand-view" type="button" aria-haspopup="dialog" aria-label="Expand view">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="lucide lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg>
+                  </button>
                   <button class="icon-button rotation" type="button" aria-label="Pause slideshow">
                     <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg>
                   </button>
                   <button
                     type="button"
                     class="icon-button"
-                    data-prev aria-label="Previous screenshot"
-                    data-i18n-attrs="aria-label:home.previousScreenshot"
+                    data-prev aria-label="Previous view"
+                    data-i18n-attrs="aria-label:home.previousView"
                   >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
                   </button>
                   <button
                     type="button"
                     class="icon-button"
-                    data-next aria-label="Next screenshot"
-                    data-i18n-attrs="aria-label:home.nextScreenshot"
+                    data-next aria-label="Next view"
+                    data-i18n-attrs="aria-label:home.nextView"
                   >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                   </button>
@@ -877,7 +781,7 @@
         </a>
       </div>
     </dialog>
-    <dialog class="media-modal" aria-label="Library in dark mode" data-i18n-attrs="aria-label:home.libraryInDarkMode">
+    <dialog class="media-modal" aria-label="Library cards" data-i18n-attrs="aria-label:home.libraryCards">
       <button type="button" class="icon-button close-modal" aria-label="Close" data-i18n-attrs="aria-label:home.close">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
       </button>
@@ -885,22 +789,16 @@
         <div class="zoom-frame" data-zoom="false">
           <button
             type="button"
-            aria-label="Library in dark mode: Zoom in"
-            data-i18n-attrs="aria-label:home.libraryInDarkModeZoom"
+            aria-label="Library cards: Zoom in"
+            data-i18n-attrs="aria-label:home.libraryCardsZoom"
           >
-            <img
-              loading="lazy"
-              draggable="false"
-              alt="Fora.Deck: Library in dark mode"
-              src="./assets/media/fora-deck-screenshots/library-cards.webp"
-              data-i18n-attrs="alt:home.foradeckLibraryInDarkMode"
-            />
+            <span class="deck-stage" aria-hidden="true"></span>
           </button>
         </div>
         <div class="slide-controls flex items-center">
           <span aria-hidden="true" class="slide-count">01 / 12</span>
-          <span class="slide-name min-w-0 flex-1" aria-live="polite" aria-atomic="true" data-i18n="home.libraryInDarkMode">
-            Library in dark mode
+          <span class="slide-name min-w-0 flex-1" aria-live="polite" aria-atomic="true" data-i18n="home.libraryCards">
+            Library cards
           </span>
           <button type="button" class="icon-button" aria-label="Zoom in" data-i18n-attrs="aria-label:home.zoomIn">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-zoom-in" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-zoom-out" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg>
@@ -908,16 +806,16 @@
           <button
             type="button"
             class="icon-button"
-            data-prev aria-label="Previous screenshot"
-            data-i18n-attrs="aria-label:home.previousScreenshot"
+            data-prev aria-label="Previous view"
+            data-i18n-attrs="aria-label:home.previousView"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
           </button>
           <button
             type="button"
             class="icon-button"
-            data-next aria-label="Next screenshot"
-            data-i18n-attrs="aria-label:home.nextScreenshot"
+            data-next aria-label="Next view"
+            data-i18n-attrs="aria-label:home.nextView"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </button>

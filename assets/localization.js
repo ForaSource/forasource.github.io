@@ -36,7 +36,7 @@ async function initializeLocalization() {
     if (!text) return;
     const original = text.data;
     const key = element.dataset.i18n;
-    if (languageLink && document.body.contains(element)) registerLabel(element, text);
+    if (document.body.contains(element) && !element.matches('option')) registerLabel(element, text);
     bindings.push(messages => {
       const message = messages?.[key];
       text.data = typeof message === 'string'
@@ -175,7 +175,7 @@ async function initializeLocalization() {
       applyLanguage(language, messages);
     };
 
-    if (animate && !reducedMotion.matches && languageLink?.animate) {
+    if (animate && !reducedMotion.matches && root.animate) {
       await animateLanguage(update, currentRequest);
     } else {
       update();

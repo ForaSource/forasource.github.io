@@ -75,8 +75,7 @@ async function loadLatestRelease() {
   }
 }
 
-initializeSiteMenu();
-if (!document.querySelector('#projects')) initializePageDots();
+initializePageDots();
 localizationReady.then(initializeSite);
 
 function initializePageDots() {
@@ -130,31 +129,60 @@ function initializePageDots() {
   pointerMotion.addEventListener('change', resetPointer);
 }
 
-function initializeSiteMenu() {
-  const menu = document.querySelector('#site-menu');
-  if (!menu || !('popover' in HTMLElement.prototype)) return;
+function initializeHeader() {
+  const header = document.querySelector('.site-header');
+  const nav = header.querySelector('.page-nav');
+  const toggle = header.querySelector('.nav-toggle');
+  const language = header.querySelector('.language-trigger');
+  const options = header.querySelector('.language-options');
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  let active;
 
-  const toggle = document.querySelector('#site-menu-toggle');
-  const compact = matchMedia('(max-width: 42rem)');
-  const header = menu.closest('.site-header');
-  header.classList.add('has-site-popover');
-
-  function updateMenu() {
-    const menuHasFocus = menu.contains(document.activeElement);
-    menu.toggleAttribute('popover', compact.matches);
-    if (!compact.matches && document.activeElement === toggle) menu.querySelector('a').focus();
-    toggle.hidden = !compact.matches;
-    if (compact.matches && menuHasFocus) toggle.focus();
+  function showMenu(button) {
+    active = button;
+    toggle.setAttribute('aria-expanded', button === toggle);
+    language.setAttribute('aria-expanded', button === language);
+    nav.classList.toggle('is-open', button === toggle);
+    options.hidden = button !== language;
   }
 
-  compact.addEventListener('change', updateMenu);
-  updateMenu();
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+  for (const button of [toggle, language]) {
+    button.addEventListener('click', () => showMenu(active === button ? null : button));
+  }
+  for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, e => {
+      if (active && !header.contains(e.target)) showMenu(null);
+    });
+  }
+  header.addEventListener('click', e => {
+    if (options.contains(e.target)) language.focus();
+    if (e.target.closest('a, .theme-switch, .language-options')) showMenu(null);
   });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && active) {
+      active.focus();
+      showMenu(null);
+    }
+  });
+
+  if (!links.length) return;
+
+  function highlightSection() {
+    const limit = header.offsetHeight + 60;
+    const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
+    const current = links.findLast(link => bottom || document.querySelector(link.hash).getBoundingClientRect().top <= limit);
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  highlightSection();
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('resize', highlightSection);
 }
 
 function initializeSite() {
+  initializeHeader();
   applyTheme(root.dataset.theme);
   formatPackageSizes();
   document.addEventListener('site-language-change', () => {
@@ -165,7 +193,6 @@ function initializeSite() {
   themeButton.addEventListener('click', () => {
     const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(theme);
-    document.dispatchEvent(new Event('site-theme-change'));
     try {
       localStorage.setItem('fora-site-theme', theme);
     } catch {

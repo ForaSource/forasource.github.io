@@ -1,0 +1,39 @@
+.page-dots {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-dots-layer {
+  position: absolute;
+  inset: -1.25rem;
+}
+
+.page-dots-layer:first-child {
+  --dot-depth: .45;
+  opacity: .65;
+}
+
+.page-dot {
+  position: absolute;
+  inline-size: var(--dot-size);
+  block-size: var(--dot-size);
+  border-radius: 50%;
+  background: var(--page-dot);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .page-dots-layer {
+    transform: translate(
+      calc(var(--dots-x, 0px) * var(--dot-depth, 1)),
+      calc(var(--dots-y, 0px) * var(--dot-depth, 1))
+    );
+    transition: transform .42s ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .page-dots { display: none; }
+}

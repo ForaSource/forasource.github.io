@@ -7,7 +7,7 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 1. Create or open the public repository `ForaSource/forasource.github.io` for an
    organization site. A project repository also works if you prefer a subpath.
 2. Extract the archive into the repository so that `index.html`, `whats-new/`,
-   `whats-new.html`, `ru/`, `assets/`, and `.nojekyll` are at the root of `main`.
+   `ru/`, `assets/`, and `.nojekyll` are at the root of `main`.
 3. In **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose
    **main** and **/ (root)**, then save. GitHub will display the site URL once
    the first deployment completes.
@@ -20,17 +20,20 @@ ForaSource’s static website introduces the organization and features Fora.Deck
 | --- | --- |
 | `index.html` | Home page markup and English copy |
 | `whats-new/index.html` | Fora.Deck release highlights and their GitHub source |
-| `whats-new.html` | Redirect for links to the previous release page URL |
 | `ru/translations.js` | Russian translations |
-| `assets/home.css` | Home page, library demo, gallery, and theme styles |
+| `assets/home.css` | Shared layout, header, themes, library demo, and gallery |
+| `assets/dots.css` | Shared background dots and pointer motion |
 | `assets/site.css` | Release history page styles |
 | `assets/theme.js` | Applies the saved theme before the page renders |
 | `assets/localization.js` | Loads Russian translations when requested |
-| `assets/site.js` | Theme controls and stable release links |
-| `assets/home.js` | Home navigation, library demo, video and screenshot controls |
+| `assets/site.js` | Shared navigation, theme controls and stable release links |
+| `assets/home.js` | Library demo, video and gallery controls |
+| `assets/deck.js` | Responsive gallery blocks and full desktop layouts |
+| `assets/deck.css` | Window colors, typography, and controls |
+| `assets/deck-icons.js` | Local Lucide icons for window previews |
 | `assets/apps/` | Local application icons for the demo |
 | `assets/releases.js` | GitHub release history and localization |
-| `assets/media/` | Motion film, poster, and application screenshots |
+| `assets/media/` | Motion film, poster, and reference screenshots |
 
 Both pages have an English and a Russian version. Open a page with `?lang=ru` or use the
 language switch to view it in Russian. This also works when opening
@@ -59,19 +62,38 @@ For a Russian translation, add a `release.notes.<tag>` string to
 English notes come from GitHub and also appear on the Russian page until a
 translation is available. Open `whats-new/index.html` from disk or visit
 `/whats-new/` on the published site. The page loads releases in both cases and
-uses the bundled archive when the API cannot be reached.
+falls back to the last successful response when GitHub is unavailable or
+rate-limited. The bundled archive through v0.11.1 works without a connection
+or browser storage. To extend it, add the version link and article in
+`whats-new/index.html`, move the current label and download link to the new
+stable version, and add matching Russian translations.
 
 ## Gallery media
 
 Both languages use the same local files in `assets/media/`. To replace the video,
 update `fora-deck-motion.mp4` and `motion-poster.webp` together. For a new aspect
 ratio, also update the video dimensions in `index.html` and the gallery
-styling. The screenshots are in `assets/media/` and its `fora-deck-screenshots/` subdirectory.
+styling.
 
-To add a screenshot, insert an image inside `.gallery-image` in `index.html`.
-Use `hidden` for inactive slides, set `data-topic` to the matching description ID,
-and translate the alt text in `ru/translations.js`. Update both initial counters.
-The dark and light library previews occupy the first and third positions.
+The gallery renders HTML and CSS blocks without system title bars. The
+original WebP screenshots remain in `assets/media/` for reference only. Each
+view uses the active site theme. The page shows a responsive subset of the
+controls at reading size. Opening a view shows the full desktop layout with
+zoom. Both layouts follow the site language. Use the English source strings
+from Fora.Deck’s `translations/foradeck_ru.ts` with `t()` in `assets/deck.js`
+and add the matching `deck.` entries in `ru/translations.js`.
+
+The embedded examples keep their state in memory until the page reloads.
+Search, favorites, the four-step tour, workspace editing, tab selection,
+and scenario controls use local sample data. They do not launch programs,
+read browser tabs, or change settings in the installed application.
+
+To add a view, register a responsive renderer in `blocks` and its full layout and
+content dimensions in `views` in `assets/deck.js`. Add a hidden span in
+`.gallery-preview` in `index.html` with the matching `data-view` and `data-topic`.
+Set the English `data-label` and bind its translation with `data-i18n-attrs` and
+`ru/translations.js`. Update both initial counters. Check both themes at desktop
+and mobile widths and compare the expanded view with the reference window.
 The Watch overview button opens the video in a separate dialog.
 
 The gallery loops and advances after 15 seconds of idle time. Video playback,
