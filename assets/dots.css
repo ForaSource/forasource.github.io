@@ -24,6 +24,19 @@
   background: var(--page-dot);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .page-dot {
+    animation: dot-drift var(--dot-duration) ease-in-out var(--dot-delay) infinite;
+  }
+}
+
+@keyframes dot-drift {
+  0%, 100% { translate: 0 0; }
+  25% { translate: var(--dot-step-1); }
+  50% { translate: var(--dot-step-2); }
+  75% { translate: var(--dot-step-3); }
+}
+
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   .page-dots-layer {
     transform: translate(

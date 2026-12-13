@@ -5,7 +5,8 @@ const deckPreview = (() => {
   // Match Qt's source text and Russian catalog. Only local interface strings are used here.
   const t = source => document.documentElement.lang === 'ru' && typeof russianTranslations !== 'undefined'
     ? russianTranslations['deck.' + source] ?? source : source;
-  const logo = '<img src="./assets/fora_deck_mark.svg" alt="" draggable="false">';
+  const markUrl = new URL('fora_deck_mark.svg', document.currentScript.src);
+  const logo = '<img src="' + markUrl.href + '" alt="" draggable="false">';
   const icon = (name, size = 18) => name
     ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${deckIcons[name]}</svg>` : '';
   const box = (x, y, w, h, style, content = '') =>
@@ -104,7 +105,7 @@ const deckPreview = (() => {
   }
 
 
-  const resources = () => ['Signal Terminal', 'API Console', t('API documentation')];
+  const resources = () => ['Codefin', t('Project folder'), 'Pixraft'];
   function resourceRows(x, y, width, column, editing) {
     return text(x + 12, y - 19, t('Resource'), 'muted') + text(x + column, y - 19, editing ? t('Type') : t('Status'), 'muted') +
       line(x, y - 1, width) + repeat(editing ? orderedResources(order) : workspaceItems()[workspaceIndex], (app, i) => {
@@ -133,6 +134,7 @@ const deckPreview = (() => {
       button(312, 407, 86, t('Resources'), '', 'highlight focused', 38) +
       text(420, 426, t('Last launch'), 'muted') + resourceRows(312, 484, 937, 839, false);
   }
+  const stepDelay = index => t('Delay: ') + (index === 1 ? 1 : 0.5).toLocaleString(document.documentElement.lang) + t(' s');
   function scenarios() {
     return shell(3) + search(1249) + text(312, 107, t('Scenarios'), 'heading') +
       button(1077, 89, 171, t('Create scenario'), 'Plus') +
@@ -149,14 +151,14 @@ const deckPreview = (() => {
         const y = [294, 354, 426][i];
         return box(704, y - 3, 7, 7, 'node') + mark(727, y - 8, 'PanelTop', 16) +
           text(749, y - (i ? 9 : 0), (i + 1) + '. ' + name) +
-          (i ? text(749, y + 9, t('Delay: ') + (i === 1 ? '1' : '0.5') + t(' s')) : '') + text(985, y, t(scenarioDone ? 'Completed' : 'Waiting'));
+          (i ? text(749, y + 9, stepDelay(i)) : '') + text(985, y, t(scenarioDone ? 'Completed' : 'Waiting'));
       }) +
       button(700, 738, 114, t('Edit'), 'Pencil') + button(827, 738, 105, t('Delete'), 'Trash2', 'plain danger') +
       button(1082, 738, 166, t('Check again'), 'RefreshCw');
   }
   function editor() {
     return text(12, 20, t('Workspace name'), 'muted') +
-      field(12, 34, 678, t('Development desk'), 'focused') + text(12, 94, t('Add to workspace'), 'subheading') +
+      field(12, 34, 678, t('Website'), 'focused') + text(12, 94, t('Add to workspace'), 'subheading') +
       repeat([t('Application'), t('File'), t('Folder'), t('Link'), t('Browser set')], (label, i) =>
         button(13 + i % 2 * 342, 111 + Math.floor(i / 2) * 42, i === 4 ? 676 : 334, label,
           ['PanelTop', 'File', 'Folder', 'ExternalLink', 'ExternalLink'][i])) +
@@ -213,16 +215,17 @@ const deckPreview = (() => {
         control('next', step.next, 'control primary-action end'), 'footer-row-deck');
   }
   function quickSearch() {
-    return box(12, 7, 496, 153, 'panel') + field(17, 12, 450, icon('Search', 12) + t('@physics') + icon('CircleX', 12), 'focused query') +
+    return box(12, 7, 496, 153, 'panel') + field(17, 12, 450, icon('Search', 12) + (fileMode ? t('Physics') : t('@website')) + icon('CircleX', 12), 'focused query') +
       mark(482, 26, 'LayoutGrid', 12) + line(18, 53, 486) + box(17, 55, 143, 27, 'control') +
-      button(20, 57, 83, t('Applications'), '', 'highlight', 23) + text(114, 68, t('Files')) +
-      box(19, 86, 483, 42, 'nav-row active') + mark(29, 95, 'PanelsLeftBottom', 24) +
-      text(64, 101, t('Physics')) + text(64, 115, t('Run workspace · 3 resources'), 'dim tiny') +
+      button(20, 57, 83, t('Applications'), '', fileMode ? '' : 'highlight', 23) +
+      button(104, 57, 54, t('Files'), '', fileMode ? 'highlight' : '', 23) +
+      box(19, 86, 483, 42, 'nav-row active') + mark(29, 95, fileMode ? 'File' : 'PanelsLeftBottom', 24) +
+      text(64, 101, (fileMode ? t('Physics') + '.pdf' : t('Website'))) + text(64, 115, t(fileMode ? 'File' : 'Run workspace · 3 resources'), 'dim tiny') +
       button(457, 98, 34, 'Alt+1', '', 'muted tiny', 16) +
       text(18, 147, t('↑↓ Select    Enter Open    Esc Close    Ctrl+Alt+Space Quick search'), 'tiny muted');
   }
   function firefox() {
-    return text(14, 21, t('Choose links from Firefox QA executable'), 'import-title') +
+    return text(14, 21, t('Choose links from Webkite'), 'import-title') +
       button(14, 37, 220, t('Read saved tabs'), 'PanelsLeftBottom', '', 26) + text(14, 75, selectionLabel(), 'muted') +
       text(23, 99, t('Title'), 'muted') + text(258, 99, t('Web address'), 'muted') + line(14, 113, 470) +
       repeat(['handout', 'notes', 'unselected'], (name, i) => box(14, 114 + i * 26, 470, 25, i ? 'stripe' : 'highlight',
@@ -268,7 +271,7 @@ const deckPreview = (() => {
     'appearance-settings': [962, 701, settings]
   };
 
-  // Page previews flow at reading size. The dialog keeps the entire desktop layout.
+  // Page previews flow at reading size. The header shows the full library layout.
   const themeName = () => '<span class="theme-light">' + t('Light') + '</span><span class="theme-dark">' + t('Dark') + '</span>';
   const row = (content, style = '') => `<div class="deck-row ${style}">${content}</div>`;
   const action = (label, name, style = '') => row(icon(name) + label, 'control ' + style);
@@ -312,9 +315,15 @@ const deckPreview = (() => {
 
   const appStatus = app => t(running && app === 'API Console' ? 'Running' : 'Not running');
   function matchingApps(view) {
-    const query = searches.get(view)?.trim().toLowerCase() || '';
-    return applications.map((_, i) => i).filter(i =>
-      (applications[i] + ' #' + t(tags[i])).toLowerCase().includes(query));
+    const terms = (searches.get(view) || '').toLowerCase().trim().split(/\s+/);
+    return applications.map((_, i) => i).filter(i => {
+      const tag = '#' + t(tags[i]).toLowerCase();
+      return terms.every(term => {
+        if (term.startsWith('-#')) return tag !== term.slice(1);
+        if (term.startsWith('#')) return tag === term;
+        return applications[i].toLowerCase().includes(term);
+      });
+    });
   }
   function filterLibrary(target, view) {
     const list = libraryModes.get(view);
@@ -331,8 +340,12 @@ const deckPreview = (() => {
       });
   }
 
-  const resourceList = items => repeat(items, name =>
-    row(icon(name === t('API documentation') ? 'ExternalLink' : 'PanelTop') + name + muted(name === t('API documentation') ? t('Link') : t('Application')), 'resource'));
+  const resourceList = items => repeat(items, name => {
+    const link = name === 'Pixraft' || name === t('API documentation');
+    const folder = name === t('Project folder');
+    return row(icon(link ? 'ExternalLink' : folder ? 'Folder' : 'PanelTop') + name +
+      muted(t(link ? 'Link' : folder ? 'Folder' : 'Application')), 'resource');
+  });
   const save = () => row(action(t('Save'), 'Save', 'primary-action') + action(t('Cancel')), 'footer-row-deck');
   let savedOrder = [0, 1, 2];
   let order = [...savedOrder];
@@ -343,7 +356,7 @@ const deckPreview = (() => {
       const move = (direction, label, disabled) => control(direction + '-' + index, icon('Chevron' + direction),
         'move', 'aria-label="' + t(label) + ': ' + name + '"' + (disabled ? ' disabled' : ''));
       return '<div class="deck-row resource" draggable="true" data-position="' + index + '">' +
-        icon(['Settings', 'PanelTop', 'ExternalLink'][id]) + name + '<span class="end"></span>' +
+        icon(['PanelTop', 'Folder', 'ExternalLink'][id]) + name + '<span class="end"></span>' +
         move('Up', 'Move up', !index) + move('Down', 'Move down', index === order.length - 1) + '</div>';
     });
   }
@@ -375,10 +388,10 @@ const deckPreview = (() => {
       moveResource(target, source, Number(item.dataset.position));
     };
   }
-  const workspaceNames = () => [t('Development desk'), t('Project kickoff'), t('Weekly planning')];
+  const workspaceNames = () => [t('Website'), t('Project kickoff'), t('Weekly planning')];
   const scenarioNames = () => [t('Design review'), t('Development session'), t('Weekly planning')];
   const workspaceItems = () => [orderedResources(savedOrder), ['Markdown Desk'], ['Draft Notes', 'Focus Timer', t('API documentation')]];
-  const scenarioItems = [['Canvas Studio', 'Pixel Workshop', 'Layout Preview'], ['API Console', 'Signal Terminal', 'Markdown Desk'], ['Draft Notes', 'Atlas Browser', 'Focus Timer']];
+  const scenarioItems = [['Chatbud', 'Pixraft', 'Noteoak'], ['API Console', 'Signal Terminal', 'Markdown Desk'], ['Draft Notes', 'Atlas Browser', 'Focus Timer']];
   const choice = (type, index, symbol, label, count, selected) => control(type + '-' + index,
     icon(symbol) + label + muted(count), 'resource' + (index === selected ? ' highlight focused' : ''),
     'aria-pressed="' + (index === selected) + '"');
@@ -396,8 +409,8 @@ const deckPreview = (() => {
       action(t('Choose file…'), 'Folder', 'focused') + '</div>' + input(t('Or paste a file path'), 'muted') +
       muted(t('Name')) + input(icon('PanelTop') + t('Filled in from the file'), 'muted') +
       row(icon('ChevronRight') + t('More options')) + row(action(t('Add'), '', 'disabled') + action(t('Cancel')), 'footer-row-deck'),
-    'workspace-search': () => searchBar(fileMode ? t('Physics') : t('@physics')) + row(choice('apps', 0, '', t('Applications'), '', Number(fileMode)) + choice('files', 1, '', t('Files'), '', Number(fileMode))) +
-      row(icon(fileMode ? 'File' : 'PanelsLeftBottom', 24) + '<div>' + t('Physics') + (fileMode ? '.pdf' : '') + '<br>' + muted(fileMode ? t('File') : t('Run workspace · 3 resources')) + '</div><kbd>Alt+1</kbd>', 'nav-row active') +
+    'workspace-search': () => searchBar(fileMode ? t('Physics') : t('@website')) + row(choice('apps', 0, '', t('Applications'), '', Number(fileMode)) + choice('files', 1, '', t('Files'), '', Number(fileMode))) +
+      row(icon(fileMode ? 'File' : 'PanelsLeftBottom', 24) + '<div>' + (fileMode ? t('Physics') + '.pdf' : t('Website')) + '<br>' + muted(fileMode ? t('File') : t('Run workspace · 3 resources')) + '</div><kbd>Alt+1</kbd>', 'nav-row active') +
       row(t('↑↓ Select   Enter Open   Esc Close'), 'muted shortcuts') + muted(t('Ctrl+Alt+Space Quick search')),
     'quick-tutorial': tourBlock,
     workspaces: () => heading(t('Workspaces')) +
@@ -406,13 +419,13 @@ const deckPreview = (() => {
         choice('workspace', i, 'PanelsLeftBottom', name, i === 1 ? 1 : 3, workspaceIndex)) +
       row(run(t('Run workspace')) + action(t('Edit'), 'Pencil', 'wide-only')) +
       '<b>' + t('Resources') + '</b>' + resourceList(workspaceItems()[workspaceIndex]),
-    'workspace-editor': () => muted(t('Workspace name')) + input(t('Development desk'), 'focused') +
+    'workspace-editor': () => muted(t('Workspace name')) + input(t('Website'), 'focused') +
       '<b>' + t('Add to workspace') + '</b><div class="resource-types">' +
       repeat([t('Application'), t('File'), t('Folder'), t('Link'), t('Browser set')], (label, i) =>
         action(label, ['PanelTop', 'File', 'Folder', 'ExternalLink', 'ExternalLink'][i])) + '</div>' +
       muted(t('Drag a row to change the order.')) + editorRows() +
       row(control('saveOrder', icon('Save') + t('Save'), 'control primary-action') + control('undoOrder', t('Cancel'), 'control'), 'footer-row-deck'),
-    'firefox-import': () => heading(t('Choose links from Firefox QA executable')) +
+    'firefox-import': () => heading(t('Choose links from Webkite')) +
       row(action(t('Read saved tabs'), 'PanelsLeftBottom')) + muted(linksAdded ? t('Links added') : selectionLabel()) +
       repeat(['handout', 'notes', 'unselected'], (name, i) =>
         control('tab-' + i, icon(selectedTabs.has(i) ? 'Check' : 'Square', 15) + icon('Globe') + '<div>' + tabNames()[i] + '<br>' +
@@ -424,7 +437,7 @@ const deckPreview = (() => {
       row(control('run', icon(scenarioDone ? 'RefreshCw' : 'Play') + t(scenarioDone ? 'Check again' : 'Run scenario'), 'control primary-action')) +
       repeat(scenarioItems[scenarioIndex], (name, i) =>
         row(icon('PanelTop') + '<div>' + (i + 1) + '. ' + name +
-          (i ? '<br>' + muted(t('Delay: ') + (i === 1 ? '1' : '0.5') + t(' s')) : '') + '</div>' + muted(t(scenarioDone ? "Completed" : "Waiting")), 'resource')),
+          (i ? '<br>' + muted(stepDelay(i)) : '') + '</div>' + muted(t(scenarioDone ? "Completed" : "Waiting")), 'resource')),
     'appearance-settings': () => heading(t('Appearance'), 'Palette') + muted(t('Theme')) +
       input(themeName() + icon('ChevronDown'), 'select') + row(icon('Square') + t('Windows 11 system window material')) +
       muted(t('Text size')) + input('100%' + icon('ChevronDown'), 'select') +
@@ -514,18 +527,14 @@ const deckPreview = (() => {
     function fit() {
       if (!current || !container.clientWidth) return;
       const [width, height] = views[current];
-      const scale = container.dataset.zoom === 'true'
-        ? (matchMedia('(max-width: 760px)').matches ? 1.15 : 1.5)
-        : Math.min(1, container.clientWidth / width, container.clientHeight / height);
+      const scale = Math.min(1, container.clientWidth / width, container.clientHeight / height);
       target.style.width = width * scale + 'px';
       target.style.height = height * scale + 'px';
       target.firstElementChild.style.transform = 'scale(' + scale + ')';
     }
     new ResizeObserver(fit).observe(container);
     return {
-      fit,
-      show(slide) {
-        const { view } = slide.dataset;
+      show(view) {
         target.lang = document.documentElement.lang;
         current = view;
         const [width, height, render] = views[view];
@@ -537,5 +546,32 @@ const deckPreview = (() => {
       }
     };
   }
+
+  const appBase = new URL('apps/', document.currentScript.src);
+  function renderWindow() {
+    const target = document.querySelector('[data-window]');
+    const workspace = target.dataset.window === 'workspaces';
+    const apps = [['codefin', 'Codefin'], ['pixraft', 'Pixraft'], ['webkite', 'Webkite'],
+      ['chatbud', 'Chatbud'], ['tunepond', 'Tunepond'], ['noteoak', 'Noteoak']];
+    const sidebar = row(logo + 'Fora.Deck', 'window-brand') +
+      repeat(navigation(), ([symbol, label], i) =>
+        row(icon(symbol) + label, 'nav-row' + (i === (workspace ? 4 : 0) ? ' active' : '')));
+    const content = workspace
+      ? heading(t('Workspaces'), 'PanelsLeftBottom') +
+        row(icon('PanelsLeftBottom') + t('Website') + '<span class="end">3</span>', 'nav-row active') +
+        '<strong>' + t('Resources') + '</strong>' + resourceList(resources()) + run(t('Run workspace'))
+      : heading(t('Library'), 'LayoutGrid', '<span class="end">' + icon('ListFilter') + '</span>') +
+        '<div class="window-grid">' + repeat(apps, ([file, name], i) =>
+          '<div><img alt="" src="' + appBase + file + '.svg">' + name +
+          (i === 1 || i === 3 || i === 5 ? '<span class="favorite">' + icon('Star') + '</span>' : '') + '</div>') + '</div>';
+    target.innerHTML = '<div class="deck deck-block window-frame"><div>' + sidebar +
+      '</div><div>' + searchBar() + content + '</div></div>' +
+      (workspace ? '' : '<div class="deck deck-block window-query">' + searchBar(t('@website')) +
+        row(icon('PanelsLeftBottom') + '<div>' + t('Website') + '<br>' +
+          muted(t('Run workspace · 3 resources')) + '</div><kbd>Alt+1</kbd>', 'nav-row active') + '</div>');
+  }
+  localizationReady.then(renderWindow);
+  document.addEventListener('site-language-change', renderWindow);
+
   return { attach, showBlock };
 })();

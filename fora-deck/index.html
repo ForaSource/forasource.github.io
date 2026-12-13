@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fora.Deck for Windows and Linux. See how to search for apps and files, set up workspaces and schedule delays between app launches." data-i18n-attrs="content:product.description">
+  <meta name="theme-color" data-light="#fffaf1" data-dark="#0b0c10" content="#0b0c10">
+  <meta name="color-scheme" content="dark light">
+  <title>Fora.Deck | ForaSource</title>
+  <link rel="alternate" hreflang="ru" href="?lang=ru">
+  <link rel="icon" href="../assets/media/fora-deck.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/dots.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <script src="../assets/theme.js"></script>
+  <script defer src="../assets/localization.js"></script>
+  <script defer src="../assets/links.js"></script>
+  <script defer src="../assets/site.js"></script>
+  <link rel="stylesheet" href="../assets/deck.css">
+  <script defer src="../assets/carousel.js"></script>
+  <script defer src="../assets/deck-icons.js"></script>
+  <script defer src="../assets/deck.js"></script>
+  <script defer src="../assets/product.js"></script>
+</head>
+<body id="top" data-show-light="Light mode" data-show-dark="Dark mode"
+  data-i18n-attrs="data-show-light:theme.light data-show-dark:theme.dark">
+  <a href="#main" class="skip-link" data-i18n="home.skipToContent">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row flex items-center justify-between">
+      <a class="brand inline-flex items-center" href="../index.html" data-localized-link>
+        <img width="36" height="29" alt="" src="../assets/media/forasource.svg" />
+        ForaSource
+      </a>
+      <button
+        type="button"
+        class="icon-button nav-toggle"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-i18n-attrs="aria-label:home.menu"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg width="23" height="23" viewBox="0 0 24 24" fill="none" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+      <nav class="page-nav" id="site-nav" aria-label="Main navigation" data-i18n-attrs="aria-label:home.mainNavigation">
+        <a href="../index.html" data-localized-link data-i18n="home.home">Home</a>
+        <a href="../fora-deck/" data-directory-index data-localized-link aria-current="page">Fora.Deck</a>
+        <a href="../plugins/" data-directory-index data-localized-link data-i18n="market.heading">Plugin market</a>
+        <a href="../whats-new/" data-directory-index data-localized-link data-i18n="home.whatsNew">What's new</a>
+      </nav>
+      <div class="site-tools flex items-center">
+        <div class="relative">
+          <button
+            class="language-trigger flex items-center"
+            type="button"
+            aria-label="EN: choose language"
+            aria-controls="language-options"
+            aria-expanded="false"
+            data-i18n-attrs="aria-label:home.enChooseLanguage"
+            data-i18n="home.en"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            EN
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="language-options" hidden class="language-options">
+            <button type="button" lang="ru" aria-pressed="false">
+              Русский
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+            <button type="button" lang="en" aria-pressed="true">
+              English
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+          </div>
+        </div>
+        <span class="tools-divider"></span>
+        <button
+          type="button"
+          class="icon-button theme-switch"
+          title="Light mode"
+          aria-label="Light mode"
+          id="theme-button"
+          data-i18n-attrs="title:home.lightMode aria-label:home.lightMode"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap hero product-hero">
+      <div class="hero-copy">
+        <h1 class="flex items-center"><img width="40" height="40" alt="" src="../assets/media/fora-deck.svg">Fora<span>.</span>Deck</h1>
+        <p class="hero-lead" data-i18n="product.intro">A free launcher for Windows and Linux. Find apps from the keyboard or open a whole workspace with its folders, files and browser tabs.</p>
+        <div class="hero-actions flex flex-wrap items-center">
+          <a class="button primary" href="../index.html#download" data-localized-link data-i18n="home.downloadForaDeck">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+            Download Fora.Deck
+          </a>
+          <a class="button secondary" href="#examples" data-i18n="product.seeExamples">See examples</a>
+        </div>
+      </div>
+      <div class="product-preview" data-window="workspaces" role="img" aria-label="The Website workspace with Codefin, a project folder and a Pixraft link."
+        data-i18n-attrs="aria-label:product.workspaceAlt"></div>
+    </section>
+    <div class="wrap feature-index" id="examples">
+      <nav aria-label="Fora.Deck features" data-i18n-attrs="aria-label:product.features">
+        <a href="#library"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="lucide lucide-library-big" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"></rect><path d="M7 3v18"></path><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"></path></svg><span data-i18n="home.appLibrary">App library</span></a>
+        <a href="#quick-search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span data-i18n="home.quickSearch">Quick search</span></a>
+        <a href="#workspaces"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span data-i18n="home.workspaces">Workspaces</span></a>
+        <a href="#scenarios"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="lucide lucide-workflow" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg><span data-i18n="home.launchScenarios">Launch scenarios</span></a>
+      </nav>
+      <p data-i18n="product.demo">Try the simplified examples below. You can edit the sample data here without changing anything on your computer.</p>
+    </div>
+    <section class="page-section" id="library" aria-labelledby="library-title">
+      <div class="wrap feature-layout">
+        <div class="feature-copy">
+          <h2 class="section-title" id="library-title" data-i18n="home.appLibrary">App library</h2>
+          <p data-i18n="product.appLibrary">Scan for installed apps and Steam games, then choose which ones to keep. To add a portable app, press Ctrl+N and drop in the executable or a shortcut.</p>
+          <p data-i18n="product.appLibraryDetails">Hold Ctrl or Shift to tag several apps at once. Star the ones you use most. Removing an app from your library leaves its files on disk.</p>
+          <div class="feature-example">
+            <h3 data-i18n="product.appLibraryExample">Combining a tag and a name</h3>
+            <p data-i18n="product.appLibrarySteps">Type “#develop” in the example to find API Console and Markdown Desk. Narrow the search to “#develop API” to leave only API Console in the list.</p>
+          </div>
+        </div>
+        <div class="gallery-carousel min-w-0" role="group" aria-labelledby="library-title">
+          <div class="gallery-preview">
+            <span hidden data-view="library-list" data-label="Fora.Deck: List view"
+              data-i18n-attrs="data-label:home.foradeckListView"></span>
+            <span hidden data-view="app-details" data-label="Fora.Deck: App details"
+              data-i18n-attrs="data-label:home.foradeckAppDetails"></span>
+            <span hidden data-view="add-application" data-label="Fora.Deck: Adding an app"
+              data-i18n-attrs="data-label:home.foradeckAddingAnApp"></span>
+            <div class="deck-stage"></div>
+          </div>
+          <div class="slide-controls flex items-center" hidden>
+            <span aria-hidden="true" class="slide-count">01 / 3</span>
+            <span class="slide-name min-w-0 flex-1" aria-live="polite" aria-atomic="true"></span>
+            <button
+              type="button"
+              class="icon-button"
+              data-prev aria-label="Previous view"
+              data-i18n-attrs="aria-label:home.previousView"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+            </button>
+            <button
+              type="button"
+              class="icon-button"
+              data-next aria-label="Next view"
+              data-i18n-attrs="aria-label:home.nextView"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page-section" id="quick-search" aria-labelledby="quick-search-title">
+      <div class="wrap feature-layout">
+        <div class="feature-copy">
+          <h2 class="section-title" id="quick-search-title" data-i18n="home.quickSearch">Quick search</h2>
+          <p data-i18n="product.quickSearch">With Fora.Deck running, press Ctrl+Alt+Space. Type part of a name or an alias, select a result with the arrow keys and press Enter. On Wayland, assign a shortcut in Settings first.</p>
+          <p data-i18n="product.quickSearchDetails">To find a document, enable file search in Settings and switch to Files. Try *.pdf to see all indexed PDFs.</p>
+          <div class="feature-example">
+            <h3 data-i18n="product.quickSearchExample">Opening a website project</h3>
+            <p data-i18n="product.quickSearchSteps">Type @ to list your workspaces. If you saved one called Website, type @website and press Enter. Fora.Deck checks the saved items before opening them.</p>
+          </div>
+        </div>
+        <div class="gallery-carousel min-w-0" role="group" aria-labelledby="quick-search-title">
+          <div class="gallery-preview">
+            <span hidden data-view="workspace-search" data-label="Fora.Deck: Finding a workspace by name"
+              data-i18n-attrs="data-label:home.foradeckFindingAWorkspaceBy"></span>
+            <span hidden data-view="library-search" data-label="Fora.Deck: Filtering by name"
+              data-i18n-attrs="data-label:home.foradeckFilteringByName"></span>
+            <span hidden data-view="quick-tutorial" data-label="Fora.Deck: Tags and calculations"
+              data-i18n-attrs="data-label:home.foradeckTagsAndCalculations"></span>
+            <div class="deck-stage"></div>
+          </div>
+          <div class="slide-controls flex items-center" hidden>
+            <span aria-hidden="true" class="slide-count">01 / 3</span>
+            <span class="slide-name min-w-0 flex-1" aria-live="polite" aria-atomic="true"></span>
+            <button
+              type="button"
+              class="icon-button"
+              data-prev aria-label="Previous view"
+              data-i18n-attrs="aria-label:home.previousView"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+            </button>
+            <button
+              type="button"
+              class="icon-button"
+              data-next aria-label="Next view"
+              data-i18n-attrs="aria-label:home.nextView"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page-section" id="workspaces" aria-labelledby="workspaces-title">
+      <div class="wrap feature-layout">
+        <div class="feature-copy">
+          <h2 class="section-title" id="workspaces-title" data-i18n="home.workspaces">Workspaces</h2>
+          <p data-i18n="product.workspaces">In Workspaces, choose New workspace. Name it Website and add Codefin, a project folder and a link to your design in Pixraft. Save it, then search for @website to open them together.</p>
+          <p data-i18n="product.workspacesDetails">Already working on the project? On Windows and compatible X11 desktops, you can pick from open windows. You can also import tabs from a saved browser session.</p>
+          <div class="feature-example">
+            <h3 data-i18n="product.workspacesExample">Changing the resource order</h3>
+            <p data-i18n="product.workspacesSteps">Go to the next slide, move the Pixraft link above Codefin and save. Return to the first slide to check the new order.</p>
+          </div>
+        </div>
+        <div class="gallery-carousel min-w-0" role="group" aria-labelledby="workspaces-title">
+          <div class="gallery-preview">
+            <span hidden data-view="workspaces" data-label="Fora.Deck: Workspaces"
+              data-i18n-attrs="data-label:home.foradeckWorkspaces"></span>
+            <span hidden data-view="workspace-editor" data-label="Fora.Deck: Workspace editor"
+              data-i18n-attrs="data-label:home.foradeckWorkspaceEditor"></span>
+            <span hidden data-view="firefox-import" data-label="Fora.Deck: Importing Webkite tabs"
+              data-i18n-attrs="data-label:home.foradeckImportingFirefoxTabs"></span>
+            <div class="deck-stage"></div>
+          </div>
+          <div class="slide-controls flex items-center" hidden>
+            <span aria-hidden="true" class="slide-count">01 / 3</span>
+            <span class="slide-name min-w-0 flex-1" aria-live="polite" aria-atomic="true"></span>
+            <button
+              type="button"
+              class="icon-button"
+              data-prev aria-label="Previous view"
+              data-i18n-attrs="aria-label:home.previousView"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+            </button>
+            <button
+              type="button"
+              class="icon-button"
+              data-next aria-label="Next view"
+              data-i18n-attrs="aria-label:home.nextView"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page-section" id="scenarios" aria-labelledby="scenarios-title">
+      <div class="wrap feature-layout">
+        <div class="feature-copy">
+          <h2 class="section-title" id="scenarios-title" data-i18n="home.launchScenarios">Launch scenarios</h2>
+          <p data-i18n="product.launchScenarios">Use a scenario to start apps in a specific order. Add them from your library, set a delay before each launch and assign a shortcut to the sequence.</p>
+          <p data-i18n="product.launchScenariosDetails">If you stop a scenario midway, Fora.Deck skips the remaining steps and leaves the apps that already opened running.</p>
+          <div class="feature-example">
+            <h3 data-i18n="product.launchScenariosExample">Reviewing a design</h3>
+            <p data-i18n="product.launchScenariosSteps">The Design review scenario starts Chatbud, waits one second, then starts Pixraft. After another half second, it opens Noteoak.</p>
+          </div>
+        </div>
+        <div class="gallery-carousel min-w-0" role="group" aria-labelledby="scenarios-title">
+          <div class="gallery-preview">
+            <span hidden data-view="launch-scenarios" data-label="Fora.Deck: App launch order"
+              data-i18n-attrs="data-label:home.foradeckAppLaunchOrder"></span>
+            <div class="deck-stage"></div>
+          </div>
+          <div class="slide-controls flex items-center" hidden>
+            <span class="slide-name min-w-0 flex-1" aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="page-section">
+      <div class="wrap product-download flex flex-wrap items-center justify-between">
+        <div>
+          <h2 class="section-title" data-i18n="home.downloadForaDeck">Download Fora.Deck</h2>
+          <p data-i18n="product.ready">Free for Windows and Linux. No account needed.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a class="button primary" href="../index.html#download" data-localized-link data-i18n="product.chooseDownload">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+            Choose a download
+          </a>
+          <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/usage.md" data-i18n="home.readTheGuide">
+            Read the guide
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row flex flex-wrap items-center justify-between">
+      <div>
+        <a class="brand inline-flex items-center" href="../index.html" data-localized-link>
+          <img width="36" height="29" alt="" src="../assets/media/forasource.svg" />
+          ForaSource
+        </a>
+        <p class="footer-copyright"><small>© <span data-copyright-year>2026</span> ForaSource</small></p>
+      </div>
+      <nav
+        aria-label="Project resources"
+        class="flex flex-wrap items-center"
+        data-i18n-attrs="aria-label:home.projectResources"
+      >
+        <a href="https://github.com/ForaSource/Fora.Deck" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a
+          href="https://github.com/ForaSource/Fora.Deck/blob/main/docs/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="home.documentation"
+        >
+          Documentation
+        </a>
+        <a
+          href="https://github.com/ForaSource/Fora.Deck/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="home.feedback"
+        >
+          Feedback
+        </a>
+        <a
+          href="https://github.com/ForaSource/Fora.Deck/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="home.mitLicense"
+        >
+          MIT License
+        </a>
+      </nav>
+      <a class="icon-button back-to-top" href="#top" aria-label="Back to top" data-i18n-attrs="aria-label:home.backToTop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

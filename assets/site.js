@@ -20,6 +20,83 @@ const packagePatterns = {
   appimage: /linux.*x86[_-]64\.appimage$/i
 };
 
+function isPreviewRelease(release) {
+  if (/^v?\d+\.\d+\.\d+-rc(?:\.?\d+)?(?:\+[\w.-]+)?$/i.test(release.tag_name)) return false;
+  return release.prerelease || /^v?\d+\.\d+\.\d+-/.test(release.tag_name);
+}
+
+function readGitHubCache(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+
+function saveGitHubCache(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {
+    // Keep serving the response even when storage is disabled or full.
+  }
+}
+
+const githubCooldown = 'fora-github-retry-at';
+
+async function githubRequest(url, options) {
+  const response = await fetch(url, options);
+  if (response.status === 403 || response.status === 429) {
+    const reset = response.headers.get('x-ratelimit-remaining') === '0'
+      ? Number(response.headers.get('x-ratelimit-reset')) * 1000 : 0;
+    const delay = Number(response.headers.get('retry-after')) || 60;
+    saveGitHubCache(githubCooldown, Math.max(reset || 0, Date.now() + delay * 1000));
+  }
+  if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
+  return response;
+}
+
+async function cachedGitHub(key, load, force = false) {
+  const cached = readGitHubCache(key);
+  const now = Date.now();
+  if (!force && cached?.expires > now) return cached;
+  const fallback = { data: cached?.data, stale: true, expires: now + 60000 };
+  if (readGitHubCache(githubCooldown) > now) return fallback;
+
+  const spinner = document.createElement('span');
+  spinner.className = 'github-spinner';
+  spinner.setAttribute('role', 'status');
+  const label = () => spinner.setAttribute('aria-label',
+    root.lang === 'ru' ? russianTranslations['github.loading'] : 'Loading from GitHub');
+  label();
+  document.addEventListener('site-language-change', label);
+  document.body.append(spinner);
+  try {
+    const data = await load();
+    if (!data) throw new Error('Missing GitHub data');
+    const entry = { data, expires: Date.now() + 30 * 60000 };
+    saveGitHubCache(key, entry);
+    return entry;
+  } catch {
+    saveGitHubCache(key, fallback);
+    return fallback;
+  } finally {
+    document.removeEventListener('site-language-change', label);
+    spinner.remove();
+  }
+}
+
+async function fetchStableRelease() {
+  const options = {
+    headers: { Accept: 'application/vnd.github+json' },
+    signal: AbortSignal.timeout?.(5500)
+  };
+  const response = await githubRequest(releaseApi + '/latest', options);
+  const latest = await response.json();
+  if (!latest || latest.draft) return;
+  if (!isPreviewRelease(latest)) return latest;
+
+  const history = await githubRequest(releaseApi + '?per_page=20', options);
+  const releases = await history.json();
+  if (!Array.isArray(releases)) return;
+  return releases.filter(item => item && !item.draft && !isPreviewRelease(item) &&
+    Number.isFinite(Date.parse(item.published_at)))
+    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
+}
+
 function formatPackageSizes() {
   document.querySelectorAll('[data-package-size]').forEach(label => {
     const bytes = Number(label.dataset.packageSize);
@@ -37,15 +114,10 @@ function formatPackageSizes() {
 async function loadLatestRelease() {
   const version = document.querySelector('#release-version');
   try {
-    const response = await fetch(releaseApi + '/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-      signal: AbortSignal.timeout?.(5500)
-    });
-    if (!response.ok) return;
-    const release = await response.json();
-    if (release.draft || release.prerelease || !Array.isArray(release.assets) ||
+    const { data: release } = await cachedGitHub('fora-latest-release-v1', fetchStableRelease);
+    if (!release || !Array.isArray(release.assets) ||
         typeof release.tag_name !== 'string' ||
-        typeof release.html_url !== 'string' || !release.html_url.startsWith(releasePage + 'tag/')) return;
+        release.html_url !== releasePage + 'tag/' + release.tag_name) return;
 
     const packages = [...document.querySelectorAll('[data-package]')].map(link => {
       const pattern = packagePatterns[link.dataset.package];
@@ -99,6 +171,16 @@ function initializePageDots() {
         dot.style.left = `${Math.random() * 100}%`;
         dot.style.top = `${Math.random() * 100}%`;
         dot.style.setProperty('--dot-size', `${1 + Math.random() * 1.2}px`);
+        const duration = 32 + Math.random() * 34;
+        dot.style.setProperty('--dot-duration', `${duration}s`);
+        dot.style.setProperty('--dot-delay', `${-Math.random() * duration}s`);
+        for (const step of [1, 2, 3]) {
+          const angle = Math.random() * 2 * Math.PI;
+          const distance = 7 + Math.random() * 11;
+          const x = Math.cos(angle) * distance;
+          const y = Math.sin(angle) * distance;
+          dot.style.setProperty(`--dot-step-${step}`, `${x}px ${y}px`);
+        }
         layer.append(dot);
       }
     }
@@ -135,7 +217,6 @@ function initializeHeader() {
   const toggle = header.querySelector('.nav-toggle');
   const language = header.querySelector('.language-trigger');
   const options = header.querySelector('.language-options');
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
   let active;
 
   function showMenu(button) {
@@ -164,24 +245,16 @@ function initializeHeader() {
       showMenu(null);
     }
   });
-
-  if (!links.length) return;
-
-  function highlightSection() {
-    const limit = header.offsetHeight + 60;
-    const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
-    const current = links.findLast(link => bottom || document.querySelector(link.hash).getBoundingClientRect().top <= limit);
-    for (const link of links) {
-      if (link === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  highlightSection();
-  window.addEventListener('scroll', highlightSection, { passive: true });
-  window.addEventListener('resize', highlightSection);
 }
 
 function initializeSite() {
+  const copyrightYear = document.querySelector('[data-copyright-year]');
+  if (copyrightYear) {
+    const firstYear = Number(copyrightYear.textContent);
+    const currentYear = new Date().getFullYear();
+    if (currentYear > firstYear) copyrightYear.textContent = `${firstYear}–${currentYear}`;
+  }
+
   initializeHeader();
   applyTheme(root.dataset.theme);
   formatPackageSizes();

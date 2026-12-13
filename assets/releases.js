@@ -145,48 +145,29 @@ function readMarkdownChanges(markdown) {
 }
 
 async function fetchReleases() {
-  const key = 'fora-release-history-v1';
-  try {
-    const response = await fetch(releaseApi + '?per_page=100', {
-      headers: { Accept: 'application/vnd.github.html+json' },
-      cache: 'no-cache',
-      signal: AbortSignal.timeout?.(12000)
-    });
-    if (response.ok) {
-      const data = await response.json();
-      if (Array.isArray(data) && data.length) {
-        // Avoid caching package metadata and draft releases.
-        const releases = data.filter(item => item && !item.draft).map(
-          ({ tag_name, name, published_at, prerelease, body_html, body }) =>
-            ({ tag_name, name, published_at, prerelease, body_html, body })
-        );
-        try {
-          localStorage.setItem(key, JSON.stringify(releases));
-        } catch {
-          // Storage may be disabled or full.
-        }
-        return releases;
-      }
-    }
-  } catch {
-    // Network failures and rate limits both fall back to the last successful response.
-  }
-  try {
-    return JSON.parse(localStorage.getItem(key));
-  } catch {
-    return null;
-  }
+  const response = await githubRequest(releaseApi + '?per_page=100', {
+    headers: { Accept: 'application/vnd.github.html+json' },
+    signal: AbortSignal.timeout?.(12000)
+  });
+  const data = await response.json();
+  if (!Array.isArray(data) || !data.length) return;
+  // Avoid caching package metadata and draft releases.
+  return data.filter(item => item && !item.draft).map(
+    ({ tag_name, name, published_at, prerelease, body_html, body }) =>
+      ({ tag_name, name, published_at, prerelease, body_html, body })
+  );
 }
 
 async function loadReleaseHistory() {
-  const releases = await fetchReleases();
+  const { data } = await cachedGitHub('fora-release-history-v2', fetchReleases);
+  const releases = data ?? readGitHubCache('fora-release-history-v1');
   if (!Array.isArray(releases)) return;
 
   const published = releases.filter(release =>
     release && !release.draft && Number.isFinite(Date.parse(release.published_at)) &&
     typeof release.tag_name === 'string' && release.tag_name.trim()
   ).sort((first, second) => Date.parse(second.published_at) - Date.parse(first.published_at));
-  const currentTag = published.find(release => !release.prerelease)?.tag_name;
+  const currentTag = published.find(release => !isPreviewRelease(release))?.tag_name;
   const template = document.querySelector('#release-template');
   const entries = template.parentElement;
   const versions = document.querySelector('.release-index ul');
@@ -224,7 +205,8 @@ async function loadReleaseHistory() {
     updateExternalLink(source);
 
     const previewLabel = document.createElement('small');
-    if (release.prerelease) {
+    const preview = isPreviewRelease(release);
+    if (preview) {
       prerelease.hidden = false;
       versionLink.append(' ', previewLabel);
     }
@@ -248,7 +230,7 @@ async function loadReleaseHistory() {
       for (const [element, fallback] of labels) {
         element.textContent = messages?.[element.dataset.i18n] ?? fallback;
       }
-      if (release.prerelease) previewLabel.textContent = prerelease.textContent;
+      if (preview) previewLabel.textContent = prerelease.textContent;
 
       const russian = messages?.['release.notes.' + tag]?.trim();
       if (russian) {

@@ -15,12 +15,29 @@ function initializeDemo() {
   const results = demo.querySelector('.demo-apps');
   const apps = results.querySelectorAll('[data-tags]');
   const empty = results.querySelector('.demo-empty');
+  const workspace = results.querySelector('.demo-workspace');
+  const examples = document.querySelectorAll('[data-query]');
+  const workspaceQuery = document.querySelector('[data-query="workspace"] code');
+  const matchesLabel = document.querySelector('.demo-count');
   const [tip, feedback] = demo.querySelectorAll('.demo-tip span');
   let filter = 'all';
   let timeout;
 
   function refresh() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    const query = search.value.toLowerCase().trim();
+    const terms = query.split(/\s+/);
+    const workspaceSearch = query.startsWith('@');
+    const foundWorkspace = workspaceSearch && workspaceQuery.textContent.startsWith(query);
+    const tagsByName = new Map();
+    for (const option of picker.options) {
+      for (const name of [option.value, option.label.toLowerCase(), option.dataset.keyword]) {
+        tagsByName.set(name, option.value);
+      }
+    }
+    let total = 0;
+    for (const button of examples) {
+      button.setAttribute('aria-pressed', filter === 'all' && button.querySelector('code').textContent === query);
+    }
     clear.hidden = !search.value;
     demo.querySelector('kbd').hidden = !clear.hidden;
     for (const app of apps) {
@@ -31,15 +48,18 @@ function initializeDemo() {
       const keywords = (name + ' ' + (app.dataset.alias || '')).toLowerCase();
       const tags = app.dataset.tags.split(' ');
       const matches = terms.every(term => {
-        if (!term.startsWith('#')) return keywords.includes(term);
-        return tags.some(tag => {
-          const option = picker.querySelector('[value="' + tag + '"]');
-          return [tag, option.label.toLowerCase(), option.dataset.keyword].some(value => value.startsWith(term.slice(1)));
-        });
+        if (term.startsWith('-#')) return !tags.includes(tagsByName.get(term.slice(2)));
+        if (term.startsWith('#')) return tags.includes(tagsByName.get(term.slice(1)));
+        return keywords.includes(term);
       });
       app.hidden = !matches || !(filter === 'all' || tags.includes(filter) || (filter === 'favorites' && favorite));
+      if (!app.hidden) total++;
     }
-    empty.hidden = [...apps].some(app => !app.hidden);
+    workspace.hidden = !foundWorkspace;
+    demo.classList.toggle('workspace-search', workspaceSearch);
+    matchesLabel.textContent = matchesLabel.dataset.label + ' ' +
+      (workspaceSearch ? Number(foundWorkspace) + ' / 1' : total + ' / ' + apps.length);
+    empty.hidden = total > 0 || foundWorkspace;
     empty.querySelector('p').hidden = !search.value;
     empty.querySelector('.empty-favorites').hidden = !!search.value;
   }
@@ -50,15 +70,27 @@ function initializeDemo() {
     refresh();
   }
 
-  function selectFilter(value) {
+  function selectFilter(value, query = '') {
     filter = value;
     for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === filter);
     picker.value = filter === 'favorites' ? 'all' : filter;
     picker.parentElement.classList.toggle('is-current', picker.value !== 'all');
-    resetSearch('');
+    resetSearch(query);
   }
 
-  for (const button of filters) button.addEventListener('click', () => selectFilter(button.dataset.filter));
+  for (const button of examples) button.addEventListener('click', () => {
+    const selected = button.getAttribute('aria-pressed') === 'true';
+    selectFilter('all', selected ? '' : button.querySelector('code').textContent);
+    const firstResults = results.getBoundingClientRect();
+    if (demo.getBoundingClientRect().top > button.getBoundingClientRect().bottom &&
+        firstResults.top + Math.min(175, firstResults.height) > innerHeight) {
+      button.closest('.sample-queries').scrollIntoView({ block: 'start' });
+    }
+  });
+  for (const button of filters) button.addEventListener('click', () => {
+    const selectedTag = filter === button.dataset.filter && button.closest('.demo-tags');
+    selectFilter(selectedTag ? 'all' : button.dataset.filter);
+  });
   picker.addEventListener('change', () => selectFilter(picker.value));
   views.forEach((button, index) => button.addEventListener('click', () => {
     for (const view of views) view.setAttribute('aria-pressed', view === button);
@@ -89,6 +121,12 @@ function initializeDemo() {
     results.scrollTop = 0;
     refresh();
   });
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && !workspace.hidden) {
+      event.preventDefault();
+      workspace.querySelector('a').click();
+    }
+  });
   clear.addEventListener('click', () => {
     resetSearch('');
     search.focus();
@@ -102,48 +140,37 @@ function initializeDemo() {
     search.focus();
     search.select();
   });
-  document.addEventListener('site-language-change', refresh);
+  document.addEventListener('site-language-change', () => {
+    const active = [...examples].find(button => button.getAttribute('aria-pressed') === 'true');
+    if (active) search.value = active.querySelector('code').textContent;
+    refresh();
+  });
   refresh();
 }
 
 function initializeMedia() {
   const film = document.querySelector('video');
   const player = film.closest('dialog');
-  const frame = document.querySelector('.zoom-frame');
-  const viewer = frame.closest('dialog');
-  const zoomButton = viewer.querySelector('.slide-controls button');
   const gallery = document.querySelector('#gallery');
-  const preview = gallery.querySelector('.gallery-preview');
-  const expandView = gallery.querySelector('.expand-view');
-  const slides = [...preview.querySelectorAll('[data-view]')];
-  const block = preview.querySelector('.deck-stage');
-  const enlarged = deckPreview.attach(frame, frame.querySelector('.deck-stage'));
+  const stage = gallery.querySelector('.deck-stage');
   const topics = gallery.querySelectorAll('.topic button');
   const rotation = gallery.querySelector('.rotation');
-  let automatic = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index = 0;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let automatic = !reducedMotion.matches;
+  let visible = false;
   let timer;
 
   function schedule() {
     clearTimeout(timer);
-    if (!automatic || document.hidden || player.open || viewer.open || !film.paused ||
+    if (!automatic || !visible || document.hidden || player.open || !film.paused ||
         gallery.matches(':hover, :focus-within')) return;
-    timer = setTimeout(() => show(index + 1), 15000);
+    timer = setTimeout(() => carousel.next(), 15000);
   }
 
   function setRotation() {
     rotation.setAttribute('aria-label', automatic ? labels.pause : labels.resume);
     rotation.querySelector('path').setAttribute('d', automatic ? 'M8 5v14M16 5v14' : 'M6 4l13 8-13 8Z');
     schedule();
-  }
-
-  function zoom(enabled) {
-    frame.dataset.zoom = enabled;
-    enlarged.fit();
-    const label = enabled ? labels.fit : labels.zoom;
-    zoomButton.setAttribute('aria-label', label);
-    frame.querySelector('button').setAttribute('aria-label', viewer.getAttribute('aria-label') + ': ' + label);
-    if (!enabled) frame.scrollTo(0, 0);
   }
 
   function expand(topic) {
@@ -154,102 +181,70 @@ function initializeMedia() {
     }
   }
 
-  function show(next) {
-    index = (next + slides.length) % slides.length;
-    const slide = slides[index];
-    const title = slide.dataset.label.replace(/^Fora\.Deck: /, '');
-    deckPreview.showBlock(block, slide.dataset.view);
-    if (viewer.open) enlarged.show(slide);
-    expandView.setAttribute('aria-label', labels.open + ': ' + title);
-    viewer.setAttribute('aria-label', title);
-    for (const container of [gallery, viewer]) {
-      container.querySelector('.slide-name').textContent = title;
-      container.querySelector('.slide-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + slides.length;
-    }
-    zoom(false);
+  const carousel = createCarousel(gallery.querySelector('.gallery-carousel'), slide => {
+    deckPreview.showBlock(stage, slide.dataset.view);
     expand(slide.dataset.topic);
     schedule();
-  }
-
+  });
+  const workspaceSlide = gallery.querySelector('[data-view="workspaces"]');
+  document.querySelector('.demo-workspace a').addEventListener('click', () => {
+    carousel.selectTopic(workspaceSlide.dataset.topic);
+  });
   for (const button of topics) {
     button.addEventListener('click', () => {
       const id = button.getAttribute('aria-controls');
-      const target = slides.findIndex(slide => slide.dataset.topic === id);
-      if (target < 0 || slides[index].dataset.topic === id) {
+      if (carousel.current.dataset.topic === id) {
         expand(button.getAttribute('aria-expanded') === 'true' ? null : id);
       } else {
-        show(target);
+        carousel.selectTopic(id);
       }
     });
   }
 
-  for (const container of [gallery.querySelector('.gallery-carousel'), viewer]) {
-    const controls = container.querySelector('.slide-controls');
-    controls.querySelector('[data-prev]').addEventListener('click', () => show(index - 1));
-    controls.querySelector('[data-next]').addEventListener('click', () => show(index + 1));
-    container.addEventListener('keydown', e => {
-      if (e.target.closest('input, select, textarea')) return;
-      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-      e.preventDefault();
-      show(index + (e.key === 'ArrowLeft' ? -1 : 1));
-    });
-
-    let start;
-    const surface = container === viewer ? frame : preview;
-    surface.addEventListener('touchstart', e => {
-      start = !e.target.closest('input') && e.touches.length === 1 && frame.dataset.zoom !== 'true' ? e.touches[0] : null;
-    }, { passive: true });
-    surface.addEventListener('touchend', e => {
-      if (!start) return;
-      const dx = e.changedTouches[0].clientX - start.clientX;
-      const dy = e.changedTouches[0].clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(dy))) {
-        if (e.cancelable) e.preventDefault();
-        show(index + (dx < 0 ? 1 : -1));
-      }
-    });
+  player.querySelector('.close-modal').addEventListener('click', () => player.close());
+  player.addEventListener('click', e => {
+    if (e.target === player) player.close();
+  });
+  player.addEventListener('close', () => {
+    film.pause();
+    schedule();
+  });
+  function localizeMedia() {
+    const url = new URL('./assets/media/demo-' + root.lang + '.mp4', document.baseURI);
+    if (film.src !== url.href) film.src = url.href;
+    player.querySelector('[download]').href = url.href;
+    setRotation();
   }
 
-  for (const dialog of [player, viewer]) {
-    dialog.querySelector('.close-modal').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', e => {
-      if (e.target === dialog || e.target === frame) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      if (dialog === player) film.pause();
-      else zoom(false);
-      schedule();
-    });
-  }
-  document.querySelector('.play-button').addEventListener('click', () => {
+  document.querySelector('[data-play-overview]').addEventListener('click', () => {
     player.showModal();
     schedule();
     film.play().catch(() => { /* Native controls remain available. */ });
   });
-  expandView.addEventListener('click', () => {
-    viewer.showModal();
-    enlarged.show(slides[index]);
-    enlarged.fit();
-    schedule();
-  });
-  for (const button of [zoomButton, frame.querySelector('button')]) {
-    button.addEventListener('click', () => zoom(frame.dataset.zoom !== 'true'));
-  }
   rotation.addEventListener('click', () => {
     automatic = !automatic;
     setRotation();
   });
-  for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
-    gallery.addEventListener(event, () => queueMicrotask(schedule));
+  for (const event of ['pointerenter', 'focusin']) {
+    gallery.addEventListener(event, () => clearTimeout(timer));
+  }
+  for (const event of ['pointerleave', 'focusout']) {
+    // Let the browser update :hover and :focus-within before checking for idle time.
+    gallery.addEventListener(event, () => requestAnimationFrame(schedule));
   }
   film.addEventListener('play', schedule);
   film.addEventListener('pause', schedule);
-  document.addEventListener('visibilitychange', schedule);
-  document.addEventListener('site-language-change', () => {
-    setRotation();
-    show(index);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      automatic = false;
+      setRotation();
+    }
   });
-  show(0);
-  setRotation();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(gallery.querySelector('.gallery-carousel'));
+  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('site-language-change', localizeMedia);
+  localizeMedia();
 }

@@ -12,7 +12,6 @@
 }
 
 .deck-stage { outline: 1px solid var(--outline); }
-.zoom-frame .deck-stage { pointer-events: none; }
 .deck {
   --base: #22262d;
   --panel: #191b20;
@@ -247,4 +246,53 @@
 .deck-block .move { padding: 6px; border-radius: 5px; }
 @container (max-width: 340px) {
   [data-view-name="firefox-import"] .deck-block { gap: 6px; }
+}
+
+/* Introductory windows use the interactive examples' palette. */
+.product-preview { container-type: inline-size; min-width: 0; }
+.product-preview .deck-block {
+  min-height: 0;
+  font-size: 2.25cqw;
+  line-height: 1.35;
+  border-radius: 2.4cqw;
+  outline: 1px solid var(--outline);
+  box-shadow: 0 24px 62px -28px var(--shadow);
+  gap: 1.6cqw;
+  padding: 2cqw;
+}
+.product-preview .window-frame {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  background: var(--panel);
+}
+.window-frame > div { display: flex; flex-direction: column; gap: 1.6cqw; padding: 2cqw 0; }
+.window-frame > div + div { background: var(--base); border-radius: 1.6cqw; padding: 2.5cqw; }
+.product-preview .deck-row { font-size: inherit; gap: 1cqw; min-height: 0; padding: 1.25cqw; }
+.product-preview .nav-row { padding-left: 1.7cqw; }
+.product-preview .resource .muted, .product-preview kbd { font-size: 2cqw; }
+.product-preview .resource + .resource { margin: 0; }
+.product-preview svg { width: 1.2em; height: 1.2em; }
+.product-preview .window-brand, .product-preview .block-heading { font-size: 3cqw; font-weight: 600; }
+.window-brand img { width: 1.25em; }
+.window-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5cqw; }
+.window-grid > div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.6cqw;
+  padding: 3cqw 0;
+  border-radius: 1.6cqw;
+  background: var(--field);
+}
+.window-grid img { width: 6cqw; height: 6cqw; }
+.window-grid .favorite { position: absolute; top: 1cqw; right: 1cqw; font-size: 1.8cqw; }
+.product-preview .window-query { width: 74%; margin: -5cqw auto 0; font-size: 2.5cqw; }
+@container (max-width: 450px) {
+  .product-preview .window-frame { grid-template-columns: minmax(0, 1fr); }
+  .window-frame > div:first-child { display: none; }
+  .product-preview .deck-block { font-size: 3.4cqw; }
+  .product-preview .block-heading { font-size: 4cqw; }
+  .product-preview .window-query { width: 90%; margin-top: -3cqw; }
+  .product-preview .resource .muted, .product-preview kbd { font-size: 3cqw; }
+  .window-grid img { width: 8cqw; height: 8cqw; }
 }
