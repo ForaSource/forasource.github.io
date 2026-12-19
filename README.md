@@ -23,6 +23,7 @@ with first-run instructions at `#download`. No build step is required.
 | --- | --- |
 | `index.html` | Home page markup and English copy |
 | `fora-deck/index.html` | Fora.Deck overview, examples and feature galleries |
+| `plugins/catalog.json` | Fora.Deck fallback index with file hashes, manifests and READMEs |
 | `plugins/index.html` | Fora.Deck plugin market and trust guide |
 | `assets/plugins.css`, `assets/plugins.js` | Store layout, registry updates, search and filters |
 | `assets/plugin-snapshot.js` | Bundled registry metadata for offline browsing |
@@ -105,6 +106,10 @@ Other plugins use the plug for extensions. The separate language filter reads
 `kind` (`js` or `cpp`) regardless of category. Only C++ templates (`manifest.json.in`
 with `CMakeLists.txt`) get the source-only label. A ready package contains `manifest.json`
 and a compatible `plugin.dll` or `plugin.so`.
+
+Keep `plugins/catalog.json` in sync with `assets/plugin_market.json` in Fora.Deck. Copy the file
+after verifying the registry revision, Git blob hashes and exact manifest and README contents.
+The desktop app reads this file when GitHub is unavailable.
 
 To refresh the offline copy, record the commit in `assets/plugin-snapshot.js`, copy each
 manifest and set its `sha` to the corresponding directory hash from

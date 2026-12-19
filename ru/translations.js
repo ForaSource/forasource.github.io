@@ -301,6 +301,8 @@ const russianTranslations = {
   "home.documentation": "Документация",
   "home.feedback": "Обратная связь",
   "home.mitLicense": "Лицензия MIT",
+  "home.contributing": "Участие в проекте",
+  "home.securityPolicy": "Политика безопасности",
   "home.backToTop": "Наверх",
   "home.foradeckVideoOverview": "Видеообзор Fora.Deck",
   "home.close": "Закрыть",
