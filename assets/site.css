@@ -45,6 +45,7 @@
 }
 .release-heading, .release-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .release-heading { margin-bottom: 22px; }
+.release-heading time { color: var(--muted); font-size: .9rem; }
 .release-heading h2 {
   font-size: clamp(1.35rem, 2.45vw, 2.1rem);
   font-weight: 650;

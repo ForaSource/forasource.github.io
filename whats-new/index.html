@@ -3,11 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse release notes for Fora.Deck and the earlier XLibrary pre-releases." data-i18n-attrs="content:release.description">
+  <title data-i18n="release.title">What's new in Fora.Deck | Release notes</title>
+  <meta name="description" content="Read about the first stable release of Fora.Deck 1.0.0, learn how to update from RC1 and browse earlier releases of Fora.Deck and XLibrary." data-i18n-attrs="content:release.description">
+  <link rel="canonical" href="https://forasource.github.io/whats-new/">
+  <link rel="alternate" hreflang="en" href="https://forasource.github.io/whats-new/">
+  <link rel="alternate" hreflang="ru" href="https://forasource.github.io/whats-new/?lang=ru">
+  <link rel="alternate" hreflang="x-default" href="https://forasource.github.io/whats-new/">
+  <meta property="og:site_name" content="ForaSource">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://forasource.github.io/whats-new/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="What's new in Fora.Deck | Release notes" data-i18n-attrs="content:release.title">
+  <meta property="og:description" content="Read about the first stable release of Fora.Deck 1.0.0, learn how to update from RC1 and browse earlier releases of Fora.Deck and XLibrary." data-i18n-attrs="content:release.description">
+  <meta property="og:image" content="https://forasource.github.io/assets/media/forasource-preview.jpg">
+  <meta property="og:image:alt" content="ForaSource logo and a desktop computer at sunset" data-i18n-attrs="content:site.previewAlt">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" data-light="#fffaf1" data-dark="#0b0c10" content="#0b0c10">
   <meta name="color-scheme" content="dark light">
-  <title data-i18n="release.title">What's new in Fora.Deck</title>
-  <link rel="alternate" hreflang="ru" href="?lang=ru">
   <link rel="icon" href="../assets/media/forasource.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/dots.css">
   <link rel="stylesheet" href="../assets/home.css">
@@ -91,6 +103,7 @@
       <nav class="release-index" aria-labelledby="release-index-title">
         <h2 id="release-index-title" data-i18n="release.versions">Versions</h2>
         <ul>
+          <li><a href="#v1.0.0"><span>v1.0.0</span></a></li>
           <li><a href="#v1.0.0-rc.1"><span>v1.0.0-rc.1</span></a></li>
           <li><a href="#v0.11.2"><span>v0.11.2</span></a></li>
           <li><a href="#v0.11.1"><span>v0.11.1</span></a></li>
@@ -129,10 +142,35 @@
             </div>
           </article>
         </template>
+        <article class="release-changes" tabindex="-1" id="v1.0.0" aria-labelledby="title-v1.0.0">
+          <header class="release-heading">
+            <h2 id="title-v1.0.0">Fora.Deck v1.0.0</h2>
+            <span class="release-tag release-current" data-i18n="release.current">Current release</span>
+            <time datetime="2026-12-20T08:56:01Z" data-i18n="release.archive.1.0.0.date">December 20, 2026</time>
+          </header>
+          <div class="release-body">
+            <p data-i18n="release.archive.1.0.0.intro">This is the first stable release of Fora.Deck for Windows and Linux.</p>
+            <ul>
+              <li data-i18n="release.archive.1.0.0.1">After a scan, file search refreshes automatically and keeps your file selected if it still matches.</li>
+              <li data-i18n="release.archive.1.0.0.2">When you open a workspace, you can see which browser tabs opened and which links Fora.Deck could not verify.</li>
+              <li data-i18n="release.archive.1.0.0.3">The plugin market shows where each plugin comes from and how it runs. You can restore missing plugins that are still available.</li>
+              <li data-i18n="release.archive.1.0.0.4">Exports and backups can no longer overwrite profile files. If changes fail to save, Fora.Deck stays open.</li>
+              <li data-i18n="release.archive.1.0.0.5">The Settings sidebar shrinks in narrow windows. Each page scrolls separately, with Save and Cancel always in reach.</li>
+              <li data-i18n="release.archive.1.0.0.6">The Update page shows your installed version, download size and progress. You can cancel the download at any time.</li>
+              <li data-i18n="release.archive.1.0.0.7">The quick tour now walks you through file search, workspaces, plugins and profile backups. Find it under Settings → Quick help.</li>
+            </ul>
+            <h3 data-i18n="release.archive.1.0.0.upgrade">Updating from RC1</h3>
+            <p data-i18n="release.archive.1.0.0.steps">Open Settings → Update, select the Stable channel and click Check for updates.</p>
+          </div>
+          <div class="release-actions">
+            <a class="button primary" href="../index.html#download" data-localized-link data-i18n="release.download">Download Fora.Deck</a>
+            <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v1.0.0" data-i18n="release.source">Release notes on GitHub</a>
+          </div>
+        </article>
+
         <article class="release-changes" tabindex="-1" id="v1.0.0-rc.1" aria-labelledby="title-v1.0.0-rc.1">
           <header class="release-heading">
             <h2 id="title-v1.0.0-rc.1">Fora.Deck v1.0.0-rc.1</h2>
-            <span class="release-tag release-current" data-i18n="release.current">Current release</span>
           </header>
           <ul>
             <li data-i18n="release.archive.1.0.0-rc.1.1">Settings now has a compact sidebar on narrow windows. Save and Cancel stay visible as you scroll.</li>
@@ -142,7 +180,6 @@
             <li data-i18n="release.archive.1.0.0-rc.1.5">Plugin panels and permission dialogs now use the active theme. Selected plugin icons have better contrast.</li>
           </ul>
           <div class="release-actions">
-            <a class="button primary" href="../index.html#download" data-localized-link data-i18n="release.download">Download Fora.Deck</a>
             <a class="text-link" href="https://github.com/ForaSource/Fora.Deck/releases/tag/v1.0.0-rc.1" data-i18n="release.source">Release notes on GitHub</a>
           </div>
         </article>

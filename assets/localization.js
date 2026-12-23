@@ -5,7 +5,9 @@ const localizationReady = initializeLocalization();
 async function initializeLocalization() {
   const scriptUrl = document.currentScript.src;
   const root = document.documentElement;
-  const alternate = document.querySelector('link[rel="alternate"]');
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const shareUrl = document.querySelector('meta[property="og:url"]');
+  const locale = document.querySelector('meta[property="og:locale"]');
   const languageLink = document.querySelector('.language');
   const languageFlag = languageLink?.querySelector('img');
   const options = document.querySelectorAll('#language-options button');
@@ -88,9 +90,9 @@ async function initializeLocalization() {
       languageFlag.src = new URL(flag, scriptUrl).href;
     }
     options.forEach(option => option.setAttribute('aria-pressed', option.lang === root.lang));
-    target.hash = '';
-    alternate.href = target.href;
-    alternate.hreflang = nextLanguage;
+    const alternate = document.querySelector(`link[hreflang="${root.lang}"]`);
+    canonical.href = shareUrl.content = alternate.href;
+    locale.content = root.lang === 'ru' ? 'ru_RU' : 'en_US';
 
     document.querySelectorAll('a[data-localized-link]').forEach(link => {
       const url = new URL(link.href);
@@ -194,7 +196,8 @@ async function initializeLocalization() {
   });
   options.forEach(option => option.addEventListener('click', () => {
     const url = new URL(location.href);
-    url.searchParams.set('lang', option.lang);
+    if (option.lang === 'ru') url.searchParams.set('lang', 'ru');
+    else url.searchParams.delete('lang');
     changeLanguage(url, { navigate: true });
   }));
   window.addEventListener('popstate', () => changeLanguage(new URL(location.href)));

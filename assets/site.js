@@ -115,7 +115,10 @@ async function loadLatestRelease() {
   const version = document.querySelector('#release-version');
   try {
     const { data: release } = await cachedGitHub('fora-latest-release-v1', fetchStableRelease);
-    if (!release || !Array.isArray(release.assets) ||
+    // An older cached response must never replace the downloads bundled with the page.
+    const publishedAt = Date.parse(release?.published_at);
+    if (!Number.isFinite(publishedAt) || publishedAt < Date.parse(version.dataset.publishedAt) ||
+        !Array.isArray(release.assets) ||
         typeof release.tag_name !== 'string' ||
         release.html_url !== releasePage + 'tag/' + release.tag_name) return;
 
