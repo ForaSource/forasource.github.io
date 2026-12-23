@@ -134,10 +134,11 @@ Edit the introductory windows in `renderWindow` and the interactive views in
 `blocks` in `assets/deck.js`. The shared styles are in `assets/deck.css`.
 
 The gallery button opens `assets/media/demo-en.mp4` or `assets/media/demo-ru.mp4`.
-Capture the home page demo in both languages using the fictional apps in `assets/apps/`.
-Search for `code`, star Codefin, show Favorites, then show the work tag and Website group. Keep the clips
-silent, in H.264 MP4, and update the video's dimensions, aspect ratio, description
-and duration label if the recording changes. Playback starts on request.
+Both versions show how to save a workspace and launch it from quick search.
+Keep the interface, titles and search query in the matching language. Export each
+clip as a 16:9 H.264 MP4 with AAC audio and fast start. Playback starts on request.
+When replacing the clips, check the video dimensions and duration in `index.html`,
+the aspect ratio in `assets/home.css` and the description and duration in both languages.
 
 The first four topics link to their matching sections in `fora-deck/index.html`.
 Use the English source strings from Fora.Deck’s `translations/foradeck_ru.ts` with `t()` in

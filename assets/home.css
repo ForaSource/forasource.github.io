@@ -1039,9 +1039,9 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .film { display: grid; justify-items: center; gap: 12px; }
 .film video {
-  width: min(92vw, 101dvh, 1152px);
+  width: min(92vw, 130dvh, 1152px);
   height: auto;
-  aspect-ratio: 1088 / 788;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   background-color: #060914;
 }
@@ -1049,7 +1049,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .film .text-link { color: var(--secondary); }
 @media (max-height: 560px) {
   .film { gap: 6px; }
-  .film video { width: min(85vw, 109dvh); }
+  .film video { width: min(85vw, 141dvh); }
   .film p { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 }
 @media (max-width: 960px) {
